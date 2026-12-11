@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://byf3nqxj28jwl"]
+
+[ext_resource type="PackedScene" uid="uid://d08qfhd7gdg7h" path="res://resources/sofa.glb" id="1_wexyv"]
+
+[node name="Node3D" type="Node3D" unique_id=465343143]
+
+[node name="Root Scene" parent="." unique_id=201860397 instance=ExtResource("1_wexyv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19370782, 0, -0.08244777)

@@ -1,12 +1,12 @@
 using Godot;
 
 [GlobalClass]
-public partial class Player : CharacterBody3D, IReadingHost
+public partial class Player : CharacterBody3D, IReadingHost, IInventoryHost
 {
     // используем гравитацию проекта и настраиваемые параметры движения
     private float gravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
     [Export]
-    private float Speed = 5.0f;
+    private float Speed = 4.0f;
     [Export]
     private float MouseSensitivity = 0.002f;
     [Export]
@@ -24,6 +24,10 @@ public partial class Player : CharacterBody3D, IReadingHost
     private IInteractable _target;
     private ReadingPanel _readingPanel;
     private Label _notesLabel;
+    private GameSession _gameSession;
+    private Label _messageLabel;
+    private double _messageTimeLeft;
+    [Export] public float MessageDuration { get; set; } = 2.5f;
     // запоминаем источник текста и состояние чтения
     private IReadable _readingSource;
     private bool _isReading;
@@ -35,12 +39,16 @@ public partial class Player : CharacterBody3D, IReadingHost
         _rayCast = GetNode<RayCast3D>("Camera3D/RayCast3D");
         _interactionLabel = GetNode<Label>("CanvasLayer/CameraLabel");
         _notesLabel = GetNode<Label>("CanvasLayer/LabelItemsNumber");
+        _messageLabel = GetNode<Label>("CanvasLayer/MessageLabel");
+        _gameSession = GetNode<GameSession>("/root/GameSession");
+        _gameSession.GameEnded += OnGameEnded;
         _readingPanel = GD.Load<PackedScene>("res://scenes/ReadingPanel.tscn").Instantiate<ReadingPanel>();
         AddChild(_readingPanel);
         _readingPanel.CloseRequested += CloseReading;
         // читаемые предметы находят игрока через общую группу
         AddToGroup("reading_host");
-        _notesLabel.Text = Inventory.Count.ToString();
+        AddToGroup("inventory_host");
+        UpdateNotesLabel();
         // исключаем самого игрока из проверки лучом
         _rayCast.AddException(this);
         _interactionLabel.Text = "";
@@ -50,6 +58,7 @@ public partial class Player : CharacterBody3D, IReadingHost
     // применяем гравитацию и перемещение с учётом столкновений
     public override void _PhysicsProcess(double delta)
     {
+        if (!_gameSession.IsPlaying) return;
         Vector3 velocity = Velocity;
         velocity.Y -= gravity * (float)delta;
 
@@ -66,6 +75,11 @@ public partial class Player : CharacterBody3D, IReadingHost
     // обновляем цель взаимодействия и подсказку каждый кадр
     public override void _Process(double delta)
     {
+        if (_messageTimeLeft > 0)
+        {
+            _messageTimeLeft -= delta;
+            if (_messageTimeLeft <= 0) _messageLabel.Text = "";
+        }
         UpdateInteractionTarget();
     }
 
@@ -75,7 +89,7 @@ public partial class Player : CharacterBody3D, IReadingHost
         _target = null;
         _targetNode = null;
         _interactionLabel.Text = "";
-        if (_isReading) return;
+        if (_isReading || !_gameSession.IsPlaying) return;
         _rayCast.ForceRaycastUpdate();
 
         // поднимаемся от коллайдера к родителям в поисках доступного взаимодействия
@@ -91,9 +105,11 @@ public partial class Player : CharacterBody3D, IReadingHost
             {
                 _target = interactable;
                 _targetNode = candidate;
-                _interactionLabel.Text = candidate is Door door && door.IsLocked
-                    ? "Дверь заперта. ЛКМ — сломать дверь"
-                    : $"Press 'E' to interact with {candidate.Name}";
+                _interactionLabel.Text = candidate is ILockable lockable && lockable.IsLocked
+                    ? (HasItem(lockable.RequiredKeyId)
+                        ? "E — открыть ключом"
+                        : "Заперто. Нужен подходящий ключ")
+                    : $"E — взаимодействовать: {candidate.Name}";
                 return;
             }
 
@@ -104,6 +120,7 @@ public partial class Player : CharacterBody3D, IReadingHost
     // обрабатываем чтение, обзор мышью, выход, взаимодействие и атаку
     public override void _Input(InputEvent @event)
     {
+        if (!_gameSession.IsPlaying) return;
         if (_isReading)
         {
             if (@event.IsActionPressed("quit") || @event.IsActionPressed("interact"))
@@ -146,6 +163,16 @@ public partial class Player : CharacterBody3D, IReadingHost
 
         if (interactPressed)
         {
+            // Для любых замков используем один контракт, не проверяя класс объекта.
+            if (_target is ILockable lockable && lockable.IsLocked)
+            {
+                if (!HasItem(lockable.RequiredKeyId) || !lockable.TryUnlock(lockable.RequiredKeyId))
+                {
+                    ShowMessage("Заперто. Найдите подходящий ключ.");
+                    return;
+                }
+                ShowMessage("Замок открыт.");
+            }
             _target.Interact();
         }
         // наносим урон только предметам с поддержкой разрушения
@@ -158,7 +185,7 @@ public partial class Player : CharacterBody3D, IReadingHost
     // окно общее, но последствия закрытия определяет читаемый предмет
     public bool ShowText(IReadable source, string text)
     {
-        if (_isReading) return false;
+        if (_isReading || !_gameSession.IsPlaying) return false;
         _readingSource = source;
         _isReading = true;
         _interactionLabel.Text = "";
@@ -170,7 +197,7 @@ public partial class Player : CharacterBody3D, IReadingHost
     // возвращаем управление и уведомляем существующий предмет о завершении чтения
     private void CloseReading()
     {
-        if (!_isReading) return;
+        if (!_isReading || !_gameSession.IsPlaying) return;
         IReadable source = _readingSource;
         _readingSource = null;
         _isReading = false;
@@ -181,14 +208,48 @@ public partial class Player : CharacterBody3D, IReadingHost
     }
 
     // добавляем уникальный предмет, обновляем счётчик и сбрасываем текущую цель
+    public bool HasItem(string itemId) => !string.IsNullOrWhiteSpace(itemId) && Inventory.Contains(itemId);
+
     public void CollectItem(ICollectible item)
     {
-        if (Inventory.Contains(item.ItemId)) return;
+        if (!_gameSession.IsPlaying || Inventory.Contains(item.ItemId)) return;
         Inventory.Add(item.ItemId);
-        _notesLabel.Text = Inventory.Count.ToString();
         item.Collect();
+        if (item is Note) _gameSession.RegisterNote(item.ItemId);
+        else ShowMessage("Предмет добавлен в инвентарь.");
+        UpdateNotesLabel();
         _target = null;
         _targetNode = null;
         _interactionLabel.Text = "";
+    }
+
+    private void UpdateNotesLabel()
+    {
+        _notesLabel.Text = $"{_gameSession.CollectedNotes}/{_gameSession.RequiredNotes}";
+    }
+
+    private void ShowMessage(string text)
+    {
+        _messageLabel.Text = text;
+        _messageTimeLeft = MessageDuration;
+    }
+
+    // Завершение игры не закрывает записку как прочитанную и не возвращает управление.
+    private void OnGameEnded()
+    {
+        Velocity = Vector3.Zero;
+        _isReading = false;
+        _readingSource = null;
+        _readingPanel.Hide();
+        _messageLabel.Text = "";
+        _target = null;
+        _targetNode = null;
+        _interactionLabel.Text = "";
+    }
+
+    public override void _ExitTree()
+    {
+        if (GodotObject.IsInstanceValid(_gameSession))
+            _gameSession.GameEnded -= OnGameEnded;
     }
 }

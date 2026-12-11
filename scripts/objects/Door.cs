@@ -1,14 +1,17 @@
 using Godot;
 
 /// дверь открывается одной анимацией и разрушается от урона
-public partial class Door : Node3D, IDamageable
+public partial class Door : Node3D, IDamageable, ILockable
 {
     // настраиваем прочность, автоматическое закрытие и последующее запирание
     [Export] public float MaxHealth { get; set; } = 50f;
     [Export] public bool AutoCloseAfterPassage { get; set; }
     [Export] public float AutoCloseDelay { get; set; } = 0.4f;
     [Export] public bool LockAfterAutoClose { get; set; }
+    [Export] public bool StartsLocked { get; set; }
+    [Export] public string RequiredKeyId { get; set; } = "master_key";
     public bool IsLocked { get; private set; }
+    private bool _unlockedWithKey;
     private bool _lockOnAnimationFinished;
     private Area3D _passageArea;
     // запоминаем сторону входа каждого игрока, чтобы отличать проход от возврата
@@ -25,11 +28,24 @@ public partial class Door : Node3D, IDamageable
     public override void _Ready()
     {
         _health = MaxHealth;
+        IsLocked = StartsLocked;
         _animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
         _animationPlayer.AnimationFinished += OnAnimationFinished;
         _passageArea = GetNode<Area3D>("PassageArea");
         _passageArea.BodyEntered += OnPassageEntered;
         _passageArea.BodyExited += OnPassageExited;
+    }
+
+    // Успешная разблокировка постоянна: автоматическое закрытие больше не запирает дверь.
+    public bool TryUnlock(string keyId)
+    {
+        if (_destroyed) return false;
+        if (!IsLocked) return true;
+        if (string.IsNullOrWhiteSpace(RequiredKeyId) || keyId != RequiredKeyId) return false;
+        IsLocked = false;
+        _unlockedWithKey = true;
+        _lockOnAnimationFinished = false;
+        return true;
     }
 
     // переключаем открытие и закрытие одной анимацией, если дверь доступна
@@ -83,7 +99,7 @@ public partial class Door : Node3D, IDamageable
         _closePending = false;
         _isOpen = false;
         // откладываем запирание до полного завершения закрытия
-        _lockOnAnimationFinished = LockAfterAutoClose;
+        _lockOnAnimationFinished = LockAfterAutoClose && !_unlockedWithKey;
         _animationPlayer.PlayBackwards("Open");
     }
 
