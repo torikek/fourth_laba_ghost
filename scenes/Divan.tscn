@@ -2,7 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://d08qfhd7gdg7h" path="res://resources/sofa.glb" id="1_wexyv"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_recie"]
+size = Vector3(4.0147705, 1.3190918, 1.3845215)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yfr1v"]
+size = Vector3(1.473877, 0.826416, 1.715332)
+
 [node name="Node3D" type="Node3D" unique_id=465343143]
 
 [node name="Root Scene" parent="." unique_id=201860397 instance=ExtResource("1_wexyv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19370782, 0, -0.08244777)
+
+[node name="Area3D" type="StaticBody3D" parent="." unique_id=205865266]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1594632560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27874756, 0.7245722, 0.04724121)
+shape = SubResource("BoxShape3D_recie")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=575533078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0378844, 0.38429153, 1.2560503)
+shape = SubResource("BoxShape3D_yfr1v")

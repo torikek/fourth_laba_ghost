@@ -60,6 +60,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_fv4uo")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_recie"]
+size = Vector3(57.006824, 28.258911, 3.3051758)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_yfr1v"]
 size = Vector3(3.1044312, 0.14428711, 3.4978027)
 
@@ -95,6 +98,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7010813, -0.073009014, -1.6
 [node name="Полка" type="MeshInstance3D" parent="Apartment/Sketchfab_Scene" unique_id=980809455]
 transform = Transform3D(-0.013025264, -1.1387048e-09, -4.9774353e-17, 0, -5.693524e-10, 0.013025261, -1.1387048e-09, 0.013025264, 5.693523e-10, -1.3861403, 2.0912232, 10.358679)
 mesh = SubResource("ArrayMesh_evevg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Apartment/Sketchfab_Scene" unique_id=2005722862]
+transform = Transform3D(-0.013025264, -1.1387048e-09, -4.9774353e-17, 0, -5.693524e-10, 0.013025261, -1.1387048e-09, 0.013025264, 5.693523e-10, -1.3861403, 2.0912232, 10.358679)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Apartment/Sketchfab_Scene/StaticBody3D" unique_id=1753998701]
+transform = Transform3D(1.0000002, 7.1054274e-14, 3.3034285e-20, -7.1054274e-14, 1.0000002, 1.1688428e-12, -6.0562856e-20, -1.563194e-13, 1, 57.121246, 13.791321, -60.42211)
+shape = SubResource("BoxShape3D_recie")
 
 [node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_ulcgi")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.1960726, -0.073009014, 8.514925)
@@ -239,6 +249,12 @@ transform = Transform3D(-2.7780928e-08, 0.63555354, 0, -0.63555354, -2.7780928e-
 [node name="Ключ" parent="Apartment" unique_id=1368427653 instance=ExtResource("12_0f71q")]
 transform = Transform3D(0.3956731, 0, 0, 0, 0.3956731, 0, 0, 0, 0.3956731, 3.0360794, 0.50038743, 1.1360059)
 
+[node name="Тумба" parent="Apartment" unique_id=1191960443 instance=ExtResource("7_ruw3y")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.3602395, 0, 6.1609635)
+
+[node name="Тумба2" parent="Apartment" unique_id=983025106 instance=ExtResource("7_ruw3y")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.3602395, 0, 7.482075)
+
 [node name="Диван" parent="Apartment" unique_id=465343143 instance=ExtResource("14_1id6j")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.4524298, -0.055397294, 2.4996977)
 
@@ -246,7 +262,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, 1.7308849, 0.9003295)
 omni_range = 1.682
 
-[node name="Полка" parent="Apartment" unique_id=1191960443 instance=ExtResource("7_ruw3y")]
+[node name="Полка" parent="Apartment" unique_id=1227308830 instance=ExtResource("7_ruw3y")]
 transform = Transform3D(0.022554588, 0, -0.9997456, 0, 1, 0, 0.9997456, 0, 0.022554588, 7.040519, 0.05453548, 2.483921)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=897232406]
