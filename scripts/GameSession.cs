@@ -12,6 +12,7 @@ public partial class GameSession : Node
     public bool IsPlaying => State == GameState.Playing;
     public int CollectedNotes => _noteIds.Count;
     public event Action GameEnded;
+    public event Action NotesChanged;
 
     private readonly HashSet<string> _noteIds = new();
 
@@ -25,6 +26,7 @@ public partial class GameSession : Node
     public void RegisterNote(string itemId)
     {
         if (!IsPlaying || !_noteIds.Add(itemId)) return;
+        NotesChanged?.Invoke();
         if (CollectedNotes >= RequiredNotes) Win();
     }
 

@@ -30,7 +30,8 @@ public partial class Note : Area3D, IReadable, ICollectible
     {
         if (!_reading || _collected) return;
         _reading = false;
-        _host.CollectItem(this);
+        if (GetTree().GetFirstNodeInGroup("inventory_host") is IInventoryHost inventory)
+            inventory.CollectItem(this);
     }
 
     // успешный подбор скрывает записку и ставит её в очередь на удаление
@@ -38,6 +39,7 @@ public partial class Note : Area3D, IReadable, ICollectible
     {
         if (_collected) return;
         _collected = true;
+        GetNode<GameSession>("/root/GameSession").RegisterNote(ItemId);
         Hide();
         QueueFree();
     }
