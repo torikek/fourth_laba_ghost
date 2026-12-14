@@ -1,0 +1,268 @@
+[gd_scene format=4 uid="uid://xm3tde032do5"]
+
+[ext_resource type="PackedScene" uid="uid://dcsq5meq6fplu" path="res://resources/apartment_baked/apartment__baked.glb" id="1_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://cmkdx421ndab7" path="res://resources/old_shelves/old_shelves_tv_stand_and_closets_0.png" id="2_oprun"]
+[ext_resource type="Texture2D" uid="uid://c2jwer0lupjom" path="res://resources/old_shelves/old_shelves_tv_stand_and_closets_1.png" id="3_a8ls1"]
+[ext_resource type="Texture2D" uid="uid://dkopk2gp030es" path="res://resources/old_shelves/old_shelves_tv_stand_and_closets_2.png" id="4_qfm1y"]
+[ext_resource type="PackedScene" uid="uid://bk2ogo5xb7kla" path="res://scenes/Door.tscn" id="5_fulsm"]
+[ext_resource type="PackedScene" uid="uid://ck5mr2gejr3ps" path="res://scenes/Chair.tscn" id="6_4r5pv"]
+[ext_resource type="PackedScene" uid="uid://dx2atgyq0jodc" path="res://scenes/Book.tscn" id="7_60mlk"]
+[ext_resource type="PackedScene" uid="uid://j3ey3336ogwf" path="res://scenes/Note.tscn" id="8_i4ail"]
+[ext_resource type="PackedScene" uid="uid://tnom78nort5x" path="res://scenes/Shkaf.tscn" id="9_a38lo"]
+[ext_resource type="PackedScene" path="res://scenes/LockedDiary.tscn" id="10_4ni07"]
+[ext_resource type="PackedScene" path="res://scenes/Key.tscn" id="11_l71n6"]
+[ext_resource type="PackedScene" uid="uid://c88kqru31kari" path="res://scenes/Tumba.tscn" id="12_ke2ow"]
+[ext_resource type="PackedScene" uid="uid://byf3nqxj28jwl" path="res://scenes/Divan.tscn" id="13_ujl30"]
+[ext_resource type="PackedScene" uid="uid://xm3tde032do5" path="res://scenes/player.tscn" id="14_31cv2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_64dah"]
+resource_name = "Material_25"
+cull_mode = 2
+albedo_texture = ExtResource("2_oprun")
+metallic = 1.0
+metallic_texture = ExtResource("3_a8ls1")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_a8ls1")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("4_qfm1y")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_fv4uo"]
+_surfaces = [{
+"aabb": AABB(28.481201, -5.722046e-06, -66.378395, 59.025597, 30.0263, 99.698),
+"format": 34896613377,
+"index_count": 282,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgADAAQAAwABAAUAAAAFAAEABAADAAYAAwAFAAYABwACAAQABAAGAAcABwAAAAIABwAGAAUABwAFAAAACAAFAAAAAAAFAAkAAAAJAAoACAALAAUACQAFAAsADAALAAgACgAJAA0ACgANAAwACQALAA0ADAANAAsADQAOAA8ADQAQAA4ADwAOABEAEAARAA4ADwASAA0AEgAQAA0ADwARABMADwATABIAEAAUABEAEwARABQAEgAUABAAEwAUABIAFQAWABcAGAAVABcAGQAXABYAGAAXABkAGQAWABoAGQAbABgAGwAVABgAGQAaABsAFQAcABYAGgAWABwAGwAcABUAGgAcABsAHAAdAB4AHAAeAB8AHQAgAB4AHwAeACAAIQAdABwAHwAhABwAIQAiAB0AHQAiACAAHwAjACEAIwAiACEAHwAgACMAIwAgACIAJAAlACYAJAAnACUAJgAlACgAJwAoACUAJgApACQAKQAnACQAJgAoACoAJgAqACkAJwArACgAKgAoACsAKQArACcAKgArACkALAAtAC4ALAAvAC0ALgAtADAALwAwAC0ALgAxACwAMQAvACwALgAwADIALgAyADEALwAzADAAMgAwADMAMQAzAC8AMgAzADEANAA1ADYANAA3ADUANgA1ADgANwA4ADUANgA5ADQAOQA3ADQANgA4ADoANgA6ADkANwA7ADgAOgA4ADsAOQA7ADcAOgA7ADkA"),
+"name": "Material_25",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 60,
+"vertex_data": PackedByteArray("4fgB8icOAAAdBwAAJw4AAOH4AAAnDgAAHQcAAF0SAADh+AAAXRIAAB0HAfInDgAAHQcB8l0SAADh+AHyXRIAAOH4/v8nDgAAHQcC8v//AADh+ALy//8AAB0H//8nDgAA4fj+////AAAdB/////8AAAAA//8AAAAAHQf//wAAAAAAAP////8AAAAAAAAAAAAAHQcAAP//AAAdBwAAAAAAAAAAAAD//wAA4fj/////AADh+AAAAAAAAOH4//8AAAAA////////AAD/////AAAAAP7/AAAAAAAA/v8AAP//AADh+AAA//8AAB0HAAD//wAAHQcB8v//AADh+AHy//8AAB0HAfLJ+wAA4fgAAMn7AAAdBwAAyfsAAOH4AfLJ+wAA4fiEKdnNAAAdB0Th2c0AAOH4ROHZzQAAHQeEKdnNAAAdB0Tho8kAAOH4hCmjyQAA4fhE4aPJAAAdB4Qpo8kAAOH4AADrZwAAHQdE4etnAADh+ETh62cAAB0HAADrZwAAHQdE4bVjAADh+AAAtWMAAOH4ROG1YwAAHQcAALVjAADh+IQpn5sAAB0HROGfmwAA4fhE4Z+bAAAdB4Qpn5sAAB0HROFqlwAA4fiEKWqXAADh+EThapcAAB0HhClqlwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_evevg"]
+resource_name = "Sketchfab_Scene_closet_Material #25_0"
+_surfaces = [{
+"aabb": AABB(28.481201, -5.722046e-06, -66.378395, 59.025597, 30.0263, 99.698),
+"attribute_data": PackedByteArray("FNukrRTbpK3evgC83r4AvBTbALwU2wC83r6krd6+pK3evmK93r5ivRTbkbwU25G83r6RvN6+kbwU22K9FNtivTg2QQA4NkEArWh2D61odg+taEEArWhBADg2dg84NnYPKzblbys25W+2A7dgtgO3YLYD5W+2A+VvKza3YCs2t2BBADWbQQA1mxMBwGgTAcBoQQDAaEEAwGgTATWbEwE1m1pzaftac2n7JWSR+iVkkfolZGn7JWRp+1pzkfpac5H6gbKA9IGygPRMo67zTKOu80yjgPRMo4D0gbKu84GyrvNfN+d5XzfneTA4ckcwOHJHXzdyR183ckcwOOd5MDjneSs2sT8rNrE/tgN8MLYDfDC2A7E/tgOxPys2fDArNnwwtgMFobYDBaErNjOwKzYzsCs2BaErNgWhtgMzsLYDM7BBAN7OQQDezhMBaZwTAWmcQQBpnEEAaZwTAd7OEwHezuLEgPTixID0rrWu8661rvOutYD0rrWA9OLErvPixK7zafu43Gn7uNyR+u3rkfrt62n77etp++3rkfq43JH6uNyDna4Fg52uBQhr1gQIa9YECGuuBQhrrgWDndYEg53WBBS8t70UvLe93p+Jvt6fib4UvIm+FLyJvt6ft73en7e9fmrFXH5qxVzTOo9A0zqPQNM6xVzTOsVcfmqPQH5qj0BpffU3aX31N5+ZSwifmUsIaX1LCGl9SwifmfU3n5n1N6VaFK2lWhSt1FlpfdRZaX3UWRSt1FkUraVaaX2lWml93p/Ez96fxM8UvPLOFLzyzt6f8s7en/LOFLzEzxS8xM8UvMuuFLzLrt6fJ73enye9FLwnvRS8J73en8uu3p/Lrs+DrvPPg67zmmeA9JpngPTPg4D0z4OA9JpnrvOaZ67zBv5/xwb+f8fY/hy52P4cuQb+HLkG/hy52P5/x9j+f8cG/hISBv4SEtj+tgPY/rYDBv62Awb+tgPY/hIS2P4SEhS8BcAUvAXA3p9izt6fYs4UvGLOFLxizt6fBcDenwXAx9gFwMfYBcCRvGLOkbxizsfYYs7H2GLOkbwFwJG8BcBaYWr5WmFq+SVFQ/olRUP6WmFD+lphQ/olRWr5JUVq+dj+6KfY/uinBv5Etgb+RLbY/kS22P5Etgb+6KcG/uinJUWn9SVFp/VaYdX0WmHV9CVF1fQlRdX0WmGn9Vphp/Vq+c+TavnPk0P6c4VD+nOFavlzhWr5c4VD+s+TQ/rPkyQmvf8kJr3/WkLV9FpC1fQkJtX0JCbV9FpCvf9aQr3/FLw50RS8OdHenyjc3p8o3BS8KNwUvCjc3p850d6fOdGw3rPIsN6zyN/dfazf3X2s392zyN/ds8iw3n2ssN59rBeWivwXlor8L4u4+y+LuPsvi4r8L4uK/BeWuPsXlrj7kdukrZHbpK1j3NrJY9zayWPcpK1j3KStkdvayZHb2smfior8n4qK/Ld/uPu3f7j7t3+K/Ld/ivyfirj7n4q4+xTb8s4U2/LO3r5P3N6+T9wU20/cFNtP3N6+8s7evvLORfO8kkXzvJLo5YZ26OWGdujlvJLo5bySRfOGdkXzhnYUvLjcFLy43N6fid3en4ndFLyJ3RS8id3en7jc3p+43OH3EvHh9xLxfuo68H7qOvB+6hLxfuoS8eH3OvDh9zrwJUX19yVF9fdaYSP3WmEj9yVFI/clRSP3WmH191ph9fdq2mDxatpg8c3nOfLN5znyzedg8c3nYPFq2jnyato58iQmvf8kJr3/WkLV9FpC1fQkJtX0JCbV9FpCvf9aQr3/FLw50RS8OdHenyjc3p8o3BS8KNwUvCjc3p850d6fOdGw3rPIsN6zyN/dfazf3X2s392zyN/ds8iw3n2ssN59rBeWivwXlor8L4u4+y+LuPsvi4r8L4uK/BeWuPsXlrj7kdukrZHbpK1j3NrJY9zayWPcpK1j3KStkdvayZHb2smfior8n4qK/Ld/uPu3f7j7t3+K/Ld/ivyfirj7n4q4+w=="),
+"format": 34896613431,
+"index_count": 282,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0AQABBAEIAQABDAEEARABFAEYARABHAEUASABJAEoASABLAEkATABNAE4ATABPAE0AUABRAFIAUABTAFEAVABVAFYAVABXAFUAWABZAFoAWABbAFkAXABdAF4AXABfAF0AYABhAGIAYABjAGEAZABlAGYAZABnAGUAaABpAGoAaABrAGkAbABtAG4AbABvAG0AcABxAHIAcABzAHEAdAB1AHYAdAB3AHUAeAB5AHoAeAB7AHkAfAB9AH4AfAB/AH0AgACBAIIAgACDAIEAhACFAIYAhACHAIUAiACJAIoAiACLAIkAjACNAI4AjACPAI0AkACRAJIAkACTAJEAlACVAJYAlACXAJUAmACZAJoAmACbAJkAnACdAJ4AnACfAJ0AoAChAKIAoACjAKEApAClAKYApACnAKUAqACpAKoAqACrAKkArACtAK4ArACvAK0AsACxALIAsACzALEAtAC1ALYAtAC3ALUAuAC5ALoAuAC7ALkA"),
+"material": SubResource("StandardMaterial3D_64dah"),
+"name": "Material_25",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 188,
+"vertex_data": PackedByteArray("4fgB8icO//8dBwAAJw7//+H4AAAnDv//HQcB8icO///h+AHyXRL//x0HAfInDv//4fgB8icO//8dBwHyXRL//+H4////////4fgAAAAA///h+P//AAD//+H4AAD//////////wAA/7/+/wAA////v/////////+//v8AAAAA/7///////////+H4//8AAP///////wAA///h+P////////7/AAD///+/4fj//////7//////////v+H4AAD///+//////wAA///h+AAAAAD///7/AAAAAP//4fj//wAA///+/wAAAAD//+H4AAD//////v8AAP/////h+AAAAAD//wAA//////+/AAAAAAAA/78AAP//AAD/vwAAAAD///+/HQf//wAA//8dBwAA/////x0H////////HQcAAAAA//8dB////////wAA//8AAP//HQf//wAA//8AAP///////x0HAAD///+/AAD//////78dB///////vwAAAAD///+/HQf//wAA//8AAAAAAAD//x0HAAAAAP//AAD//wAA//8dBwAAAABU1QAAAAD//1TVHQcAAP//VNUAAAAAAABU1eH4AvL//wCAHQf/////AIDh+P7///8AgB0HAvL//wCA4fgB8icOVNUdBwLy//9U1eH4AvL//1TVHQcB8icOVNXh+P7//////x0H//8nDv//4fj+/ycO//8dB////////x0HAvL//1TVHQf//ycOVNUdB/////9U1R0HAfInDlTV4fj+/ycO//8dBwHyJw7//+H4AfInDv//HQf//ycO///h+AAAXRIAgB0HAfJdEgCA4fgB8l0SAIAdBwAAXRIAgOH4AAAnDv+/HQcAAF0S/7/h+AAAXRL/vx0HAAAnDv+/4fgB8l0S/7/h+AAAJw7/v+H4AABdEv+/4fgB8icO/78dBwAAXRL//x0HAfInDv//HQcB8l0S//8dBwAAJw7//+H4AAD//wCAHQcB8v//AIDh+AHy//8AgB0HAAD//wCA4fgB8sn7//8dBwAAyfv//+H4AADJ+///HQcB8sn7///h+AAAyfv/vx0HAAD///+/4fgAAP///78dBwAAyfv/v+H4AfL/////4fgAAMn7///h+AAA/////+H4AfLJ+///4fgB8v////8dBwHyyfv//+H4AfLJ+///HQcB8v////8dBwAA/////x0HAfLJ+///HQcB8v////8dBwAAyfv//+H4hCnZzf//HQdE4dnN///h+ETh2c3//x0HhCnZzf//4fhE4aPJ//8dB4Qpo8n//+H4hCmjyf//HQdE4aPJ///h+IQpo8lU1R0HhCnZzVTV4fiEKdnNVNUdB4Qpo8lU1eH4ROHZzVTV4fiEKaPJVNXh+IQp2c1U1eH4ROGjyVTV4fhE4dnNVNUdB0Tho8lU1eH4ROGjyVTVHQdE4dnNVNUdB4Qp2c1U1R0HROGjyVTVHQdE4dnNVNUdB4Qpo8lU1eH4AADrZwCAHQdE4etnAIDh+ETh62cAgB0HAADrZwCA4fhE4bVj//8dBwAAtWP//+H4AAC1Y///HQdE4bVj///h+AAAtWP/vx0HAADrZ/+/4fgAAOtn/78dBwAAtWP/v+H4ROHrZ1TV4fgAALVjVNXh+AAA62dU1eH4ROG1Y1TV4fhE4etn//8dB0ThtWP//+H4ROG1Y///HQdE4etn//8dBwAA62dU1R0HROG1Y1TVHQdE4etnVNUdBwAAtWNU1eH4hCmfm///HQdE4Z+b///h+EThn5v//x0HhCmfm///4fhE4WqX//8dB4Qpapf//+H4hClql///HQdE4WqX///h+IQpapdU1R0HhCmfm1TV4fiEKZ+bVNUdB4QpapdU1eH4ROGfm1TV4fiEKWqXVNXh+IQpn5tU1eH4ROFql1TV4fhE4Z+bVNUdB0ThapdU1eH4ROFql1TVHQdE4Z+bVNUdB4Qpn5tU1R0HROFql1TVHQdE4Z+bVNUdB4QpapdU1f///3////9/////f////3//f/+//3//v/9//7//f/+//v//P/7//z/+//8//v//P/9/AAD/fwAA/38AAP9/AAD/vwAA/78AAP+/AAD/f/+//3//f/9//3//f/9//3//f/8//z//P/8//z//P/8//z//f/8//3//P/9//z//f/8//3/+//9//v//f/7//3/+//+//3//v/9//7//f/+//3//vwAA/78AAP+/AAD/f/+//3//f/9//3//f/9//3//f/7//3/+//9//v//f/7//39UVVRVVFVUVVRVVFVUVVRV/3////9/////f/9//3///1VVVVVVVVVVVVVVVVVVVVX/f/+//3//v/9//7//f/+/VFWqqlRVqqpUVaqqVFWqqv9//v//f/7//3////9//v//f////3////9/////f///AAD/fwAA/38AAP9/AAD/f/9/AAD/fwAA/38AAP9/AAD/P/9//z//f/8//3//P/9//3////9/////f////3///////3////9/////f////38AAP9/AAD/fwAA/38AAP9//7//f/+//3//v/9//7//f/9//7//f/+//3//v/9//7//P/9//z//f/8//3//P/9//3//f/9//3//f/9//3//f////3////9/////f////39UVVRVVFVUVVRVVFVUVVRVqiqqKqoqqiqqKqoqqiqqKlTVqipU1aoqVNWqKlTVqipUVaqqVFWqqlRVqqpUVaqq/3////9/////f////3////+//7//v/+//7//v/+//78AAP9/AAD/fwAA/38AAP9/qiqqKqoqqiqqKqoqqiqqKv9//7//f/+//3//v/9//79U1VTVVNVU1VTVVNVU1VTV/3//f/9//3//f/9//3//f////3////9/////f////39UVVRVVFVUVVRVVFVUVVRVqiqqKqoqqiqqKqoqqiqqKlTVqipU1aoqVNWqKlTVqipUVaqqVFWqqlRVqqpUVaqq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_fv4uo")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_recie"]
+size = Vector3(57.006824, 28.258911, 3.3051758)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yfr1v"]
+size = Vector3(3.1044312, 0.14428711, 3.4978027)
+
+[sub_resource type="Gradient" id="Gradient_1id6j"]
+offsets = PackedFloat32Array(0, 0.9785276)
+colors = PackedColorArray(0, 0.03137255, 0.2509804, 1, 0.8352941, 0.60784316, 0.29411766, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f6n6q"]
+gradient = SubResource("Gradient_1id6j")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bmg02"]
+panorama = SubResource("GradientTexture2D_f6n6q")
+
+[sub_resource type="Sky" id="Sky_recie"]
+sky_material = SubResource("PanoramaSkyMaterial_bmg02")
+
+[sub_resource type="Environment" id="Environment_yfr1v"]
+background_mode = 2
+background_energy_multiplier = 1.33
+sky = SubResource("Sky_recie")
+
+[node name="Node3D" type="Node3D" unique_id=743209400]
+
+[node name="CharacterBody3D" parent="." unique_id=4254125 instance=ExtResource("14_31cv2")]
+
+[node name="Apartment" type="Node3D" parent="." unique_id=231299832]
+
+[node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_f1ej7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7010813, -0.073009014, -1.6280746)
+
+[node name="Полка" type="MeshInstance3D" parent="Apartment/Sketchfab_Scene" unique_id=980809455]
+transform = Transform3D(-0.013025264, -1.1387048e-09, -4.9774353e-17, 0, -5.693524e-10, 0.013025261, -1.1387048e-09, 0.013025264, 5.693523e-10, -1.3861403, 2.0912232, 10.358679)
+mesh = SubResource("ArrayMesh_evevg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Apartment/Sketchfab_Scene" unique_id=2005722862]
+transform = Transform3D(-0.013025264, -1.1387048e-09, -4.9774353e-17, 0, -5.693524e-10, 0.013025261, -1.1387048e-09, 0.013025264, 5.693523e-10, -1.3861403, 2.0912232, 10.358679)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Apartment/Sketchfab_Scene/StaticBody3D" unique_id=1753998701]
+transform = Transform3D(1.0000002, 7.1054274e-14, 3.3034285e-20, -7.1054274e-14, 1.0000002, 1.1688428e-12, -6.0562856e-20, -1.563194e-13, 1, 57.121246, 13.791321, -60.42211)
+shape = SubResource("BoxShape3D_recie")
+
+[node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_f1ej7")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.1960726, -0.073009014, 8.514925)
+
+[node name="Area3D" type="Area3D" parent="Apartment" unique_id=2125527955]
+transform = Transform3D(-1, 0, 0, 0, -4.371139e-08, -1, 0, -1, 4.371139e-08, 9.309539, 1.1028833, 6.6215096)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Apartment/Area3D" unique_id=775713002]
+shape = SubResource("BoxShape3D_yfr1v")
+
+[node name="Door" parent="Apartment" unique_id=1234180736 instance=ExtResource("5_fulsm")]
+transform = Transform3D(1, 0, 0, 0, 1.0460005, 0, 0, 0, 1, 6.467635, -0.1448721, 3.439405)
+AutoCloseAfterPassage = true
+LockAfterAutoClose = true
+StartsLocked = true
+
+[node name="Door2" parent="Apartment" unique_id=1925159137 instance=ExtResource("5_fulsm")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.620546, -0.13929346, 5.0956354)
+
+[node name="Door3" parent="Apartment" unique_id=1035501430 instance=ExtResource("5_fulsm")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-08, 5.299616, -0.08362535, 1.8285012)
+
+[node name="Стул" parent="Apartment" unique_id=1673588756 instance=ExtResource("6_4r5pv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.889647, -0.073, 2.418272)
+
+[node name="Стул2" parent="Apartment" unique_id=68837012 instance=ExtResource("6_4r5pv")]
+transform = Transform3D(0.44232076, 0, 0.8968569, 0, 1, 0, -0.8968569, 0, 0.44232076, 10.070845, -0.073, 1.951668)
+
+[node name="Стул4" parent="Apartment" unique_id=2107659623 instance=ExtResource("6_4r5pv")]
+transform = Transform3D(-0.6700585, 0, 0.7423085, 0, 1, 0, -0.7423085, 0, -0.6700585, 10.070845, -0.073, 4.570869)
+
+[node name="Стул5" parent="Apartment" unique_id=38101179 instance=ExtResource("6_4r5pv")]
+transform = Transform3D(-0.8358701, 0, -0.54892755, 0, 1, 0, 0.54892755, 0, -0.8358701, 2.5276794, -0.073, 4.570869)
+
+[node name="Стул6" parent="Apartment" unique_id=287541190 instance=ExtResource("6_4r5pv")]
+transform = Transform3D(-0.9554699, 0, 0.295089, 0, 1, 0, -0.295089, 0, -0.9554699, 4.1354647, -0.073, 4.570869)
+
+[node name="Стул3" parent="Apartment" unique_id=1390246743 instance=ExtResource("6_4r5pv")]
+transform = Transform3D(-0.9288596, 0, 0.37043208, 0, 1, 0, -0.37043208, 0, -0.9288596, 9.6071205, -0.073, 0.99451137)
+
+[node name="Стул7" parent="Apartment" unique_id=1013292681 instance=ExtResource("6_4r5pv")]
+transform = Transform3D(-0.5382413, 0, -0.8427907, 0, 1, 0, 0.8427907, 0, -0.5382413, 2.9749267, -0.073, 0.99451137)
+
+[node name="Книга_о_доме" parent="Apartment" unique_id=272786631 instance=ExtResource("7_60mlk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.901255, 0.507, 2.3)
+Text = "История дома
+
+В этой квартире каждый предмет хранит свою историю. Граф графа графини графа Драк-дарк-драко-дракулы жил здесь однажды
+
+[Книги можно читать повторно: они остаются на месте после закрытия текста]"
+
+[node name="Книга_о_доме2" parent="Apartment" unique_id=870543513 instance=ExtResource("7_60mlk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.901255, 0.51117057, -1.9471104)
+Text = "История Графа
+
+Этот Граф был очень состоятельный, но абсолютно не привлекательный дракула."
+
+[node name="Книга_о_предметах" parent="Apartment" unique_id=511046100 instance=ExtResource("7_60mlk")]
+transform = Transform3D(-0.4573998, 0, 0.8892612, 0, 1, 0, -0.8892612, 0, -0.4573998, 7.1916404, 0.7294899, 2.3)
+Text = "Справочник предметов
+
+Дверь открывается клавишей E. Левой кнопкой мыши можно повредить дверь или стул. Разные предметы отвечают на одни и те же действия по-разному."
+
+[node name="Записка1" parent="Apartment" unique_id=117273054 instance=ExtResource("8_i4ail")]
+transform = Transform3D(-0.99928623, 0, -0.03777526, 0, 1, 0, 0.03777526, 0, -0.99928623, 4.5958214, 0.9033772, -0.19231284)
+ItemId = "note_01"
+Text = "Записка №1
+
+Не знаю как я здесь оказался и не знаю как отсюда выбраться.
+
+"
+
+[node name="Записка4" parent="Apartment" unique_id=1501668210 instance=ExtResource("8_i4ail")]
+transform = Transform3D(-0.45532042, 0, -0.89032763, 0, 1, 0, 0.89032763, 0, -0.45532042, 10.831512, 1.1763943, -1.7995404)
+ItemId = "note_04"
+Text = "Записка №4
+
+Этот Граф просто мерзость!
+
+"
+
+[node name="Записка2" parent="Apartment" unique_id=248262777 instance=ExtResource("8_i4ail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.955607, 0.5609149, 4.6451654)
+ItemId = "note_02"
+Text = "Записка №2
+
+За мной следят. Я это знаю, но доказать не могу"
+
+[node name="Шкаф" parent="Apartment" unique_id=1210016866 instance=ExtResource("9_a38lo")]
+transform = Transform3D(0.5932855, 0, 0.80499214, 0, 1, 0, -0.80499214, 0, 0.5932855, 15.5119095, 0.43167448, 4.958253)
+
+[node name="Node3D2" parent="Apartment" unique_id=75538878 instance=ExtResource("9_a38lo")]
+transform = Transform3D(0.037638992, 0, 0.99929136, 0, 1, 0, -0.99929136, 0, 0.037638992, 13.467727, 0.43167448, 6.60002)
+
+[node name="Node3D4" parent="Apartment" unique_id=1271572431 instance=ExtResource("9_a38lo")]
+transform = Transform3D(0.037638992, 0, 0.99929136, 0, 1, 0, -0.99929136, 0, 0.037638992, 11.953316, 0.43167448, -1.5325253)
+
+[node name="Node3D5" parent="Apartment" unique_id=255715839 instance=ExtResource("9_a38lo")]
+transform = Transform3D(0.037638992, 0, 0.99929136, 0, 1, 0, -0.99929136, 0, 0.037638992, 10.117853, 0.43167448, -1.5325253)
+
+[node name="Node3D3" parent="Apartment" unique_id=1391177159 instance=ExtResource("9_a38lo")]
+transform = Transform3D(-0.9988229, 0, -0.04850723, 0, 1, 0, 0.04850723, 0, -0.9988229, 11.622581, 0.43167448, 3.777854)
+
+[node name="Записка3" parent="Apartment" unique_id=1702066104 instance=ExtResource("8_i4ail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.401472, 0.48439658, 4.855821)
+ItemId = "note_03"
+Text = "Записка №3
+
+Я тут так долго хожу. Я хочу вкусно и точка понимаете?..."
+
+[node name="Записка5" parent="Apartment" unique_id=651673218 instance=ExtResource("8_i4ail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.07537, 0.81633353, 4.28653)
+ItemId = "note_05"
+Text = "Записка №5
+
+А ведь я никогда не верил в вампиров! Эх, стоило...."
+
+[node name="Записка6" parent="Apartment" unique_id=652780717 instance=ExtResource("8_i4ail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.287998, 1.1374363, 6.2885256)
+ItemId = "note_06"
+Text = "Записка №6
+
+В моей ситуации вы бы поступили точно так же"
+
+[node name="Записка7" parent="Apartment" unique_id=592360403 instance=ExtResource("8_i4ail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4527285, 1.2672504, 8.8678875)
+ItemId = "note_07"
+Text = "Записка №7
+
+Ни у кого нет чеснока? А он вам понадобится!"
+
+[node name="Записка8" parent="Apartment" unique_id=1030091215 instance=ExtResource("8_i4ail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5115972, 0.4925937, 4.664794)
+ItemId = "note_08"
+Text = "Записка №8
+
+Вам ничего не поможет."
+
+[node name="Закрытая_книга" parent="Apartment" unique_id=1708866338 instance=ExtResource("10_4ni07")]
+transform = Transform3D(-2.7780928e-08, 0.63555354, 0, -0.63555354, -2.7780928e-08, 0, 0, 0, 0.63555354, 9.6859455, 1.5971034, -1.7719027)
+
+[node name="Ключ" parent="Apartment" unique_id=1368427653 instance=ExtResource("11_l71n6")]
+transform = Transform3D(0.3956731, 0, 0, 0, 0.3956731, 0, 0, 0, 0.3956731, 3.0360794, 0.50038743, 1.1360059)
+
+[node name="Тумба" parent="Apartment" unique_id=1191960443 instance=ExtResource("12_ke2ow")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.3602395, 0, 6.1609635)
+
+[node name="Тумба2" parent="Apartment" unique_id=983025106 instance=ExtResource("12_ke2ow")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.3602395, 0, 7.482075)
+
+[node name="Диван" parent="Apartment" unique_id=465343143 instance=ExtResource("13_ujl30")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.4524298, -0.055397294, 2.4996977)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Apartment/Диван" unique_id=1126663117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, 1.7308849, 0.9003295)
+omni_range = 1.682
+
+[node name="Полка" parent="Apartment" unique_id=1227308830 instance=ExtResource("12_ke2ow")]
+transform = Transform3D(0.022554588, 0, -0.9997456, 0, 1, 0, 0.9997456, 0, 0.022554588, 7.040519, 0.05453548, 2.483921)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=897232406]
+environment = SubResource("Environment_yfr1v")

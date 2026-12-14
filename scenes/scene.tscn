@@ -266,8 +266,3 @@ transform = Transform3D(0.022554588, 0, -0.9997456, 0, 1, 0, 0.9997456, 0, 0.022
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=897232406]
 environment = SubResource("Environment_yfr1v")
-
-[node name="LookComponent" parent="CharacterBody3D/Camera3D" index="1"]
-MouseSensitivity = 0.006
-
-[editable path="CharacterBody3D"]
