@@ -15,8 +15,9 @@ public partial class ReadingPanel : CanvasLayer
     }
 
     // показываем текст с начала и переводим фокус на кнопку закрытия
-    public void ShowText(string text)
+    public void ShowText(string text, string title)
     {
+        GetNode<Label>("Panel/Margin/VBox/Title").Text = title;
         var label = GetNode<RichTextLabel>("Panel/Margin/VBox/Text");
         label.Text = text;
         label.ScrollToLine(0);

@@ -108,7 +108,7 @@ public partial class Player : CharacterBody3D, IReadingHost, IInventoryHost
                 _interactionLabel.Text = candidate is ILockable lockable && lockable.IsLocked
                     ? (HasItem(lockable.RequiredKeyId)
                         ? "E — открыть ключом"
-                        : "Заперто. Нужен подходящий ключ")
+                        : "Заперто. Нужен ключ")
                     : $"E — взаимодействовать: {candidate.Name}";
                 return;
             }
@@ -189,7 +189,10 @@ public partial class Player : CharacterBody3D, IReadingHost, IInventoryHost
         _readingSource = source;
         _isReading = true;
         _interactionLabel.Text = "";
-        _readingPanel.ShowText(text);
+        string title = source is Node item
+            ? item.Name.ToString().Replace('_', ' ')
+            : "Чтение";
+        _readingPanel.ShowText(text, title);
         Input.MouseMode = Input.MouseModeEnum.Visible;
         return true;
     }

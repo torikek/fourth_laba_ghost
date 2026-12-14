@@ -1,12 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b6ypxm44mukw1"]
 
-[ext_resource type="Script" path="res://scripts/ReadingPanel.cs" id="1"]
+[ext_resource type="Script" uid="uid://up8yptsbgp6q" path="res://scripts/ReadingPanel.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://c3ic4uvhsgcvj" path="res://resources/ui/paper.png" id="2_hwjxf"]
 
-[node name="ReadingPanel" type="CanvasLayer"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4i2wi"]
+texture = ExtResource("2_hwjxf")
+
+[node name="ReadingPanel" type="CanvasLayer" unique_id=1811090521]
 layer = 10
 script = ExtResource("1")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=1866005547]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -14,28 +18,32 @@ offset_left = 60.0
 offset_top = 40.0
 offset_right = -60.0
 offset_bottom = -40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_4i2wi")
 
-[node name="Margin" type="MarginContainer" parent="Panel"]
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=877939674]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin" unique_id=1350237773]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Panel/Margin/VBox"]
+[node name="Title" type="Label" parent="Panel/Margin/VBox" unique_id=812362958]
 layout_mode = 2
-text = "Чтение"
+theme_override_colors/font_color = Color(0.14021881, 0.053984407, 0.038100075, 1)
 theme_override_font_sizes/font_size = 28
+text = "Чтение"
 
-[node name="Text" type="RichTextLabel" parent="Panel/Margin/VBox"]
+[node name="Text" type="RichTextLabel" parent="Panel/Margin/VBox" unique_id=833354778]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.14509805, 0.05882353, 0.043137256, 1)
+theme_override_colors/font_selected_color = Color(0.25490198, 0.17254902, 0.14901961, 1)
 theme_override_font_sizes/normal_font_size = 24
 
-[node name="Close" type="Button" parent="Panel/Margin/VBox"]
+[node name="Close" type="Button" parent="Panel/Margin/VBox" unique_id=1666928996]
 layout_mode = 2
 text = "Закрыть (E / Esc)"
