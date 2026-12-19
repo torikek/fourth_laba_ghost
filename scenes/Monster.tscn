@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cr2nmtcv13dov"]
+
+[ext_resource type="PackedScene" uid="uid://byhaxl0guc3vi" path="res://resources/labubu/source/Secret-Labubu.glb" id="1_xquod"]
+[ext_resource type="Script" uid="uid://dvkxqo30rktn" path="res://scripts/Monster.cs" id="1_ybq8a"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ssiii"]
+radius = 0.11279297
+height = 0.28375244
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bmg02"]
+radius = 0.11279297
+height = 0.36047363
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yfr1v"]
+radius = 0.45031738
+height = 0.96398926
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qheve"]
+radius = 0.45031738
+height = 0.95562744
+
+[node name="Monster" type="CharacterBody3D" unique_id=299111177]
+script = ExtResource("1_ybq8a")
+
+[node name="labubu" parent="." unique_id=95188221 instance=ExtResource("1_xquod")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33788645, 0.5218643, -0.53309655)
+
+[node name="Node3D" type="StaticBody3D" parent="." unique_id=1940187738]
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Node3D" unique_id=1670892208]
+transform = Transform3D(0.4925349, 0.7043245, 0.5112109, -0.81924075, 0.5734494, -0.00076246675, -0.2936906, -0.41842917, 0.859455, -0.59827626, 0.3707332, -0.45936078)
+shape = SubResource("CapsuleShape3D_ssiii")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Node3D" unique_id=1714176698]
+transform = Transform3D(-0.558684, -0.7978455, 0.22652787, -0.81924075, 0.5734494, -0.0007624653, -0.12929395, -0.18600687, -0.97400445, -0.100304306, 0.3707332, -0.45936078)
+shape = SubResource("CapsuleShape3D_ssiii")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Node3D" unique_id=476735684]
+transform = Transform3D(0.99980617, 0.019335413, -0.0037105733, -0.019358834, 0.9997922, -0.006382571, 0.0035863759, 0.0064531756, 0.99997276, -0.2305754, 0.9278712, -0.54622304)
+shape = SubResource("CapsuleShape3D_bmg02")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D" unique_id=543276838]
+transform = Transform3D(-2.877834e-08, -0.6583716, 0, 0.6583716, -2.877834e-08, 0, 0, 0, 0.6583716, -0.33694127, 0.612724, -0.5242307)
+shape = SubResource("CapsuleShape3D_yfr1v")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Node3D" unique_id=1774588651]
+transform = Transform3D(-2.877834e-08, -0.6583716, 0, 0.6583716, -2.877834e-08, 0, 0, 0, 0.6583716, -0.33418867, 0.20349246, -0.5242307)
+shape = SubResource("CapsuleShape3D_qheve")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Node3D" unique_id=520751135]
+transform = Transform3D(0.99980617, 0.019335413, -0.0037105733, -0.019358834, 0.9997922, -0.006382571, 0.0035863759, 0.0064531756, 0.99997276, -0.44347984, 0.9278712, -0.54622304)
+shape = SubResource("CapsuleShape3D_bmg02")
