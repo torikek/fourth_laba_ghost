@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://byhaxl0guc3vi" path="res://resources/labubu/source/Secret-Labubu.glb" id="1_xquod"]
 [ext_resource type="Script" uid="uid://dvkxqo30rktn" path="res://scripts/Monster.cs" id="1_ybq8a"]
+[ext_resource type="Script" uid="uid://vfya8u6b2uh6" path="res://scripts/components/MoveComponent.cs" id="move_component"]
+[ext_resource type="Script" uid="uid://dadsn2k545eq8" path="res://scripts/components/VisibilityComponent.cs" id="visibility_component"]
+
+[sub_resource type="SphereShape3D" id="DetectionSphere"]
+radius = 8.0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ssiii"]
 radius = 0.11279297
@@ -19,8 +24,27 @@ height = 0.96398926
 radius = 0.45031738
 height = 0.95562744
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_recie"]
+height = 1.293457
+
 [node name="Monster" type="CharacterBody3D" unique_id=299111177]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0.5330863)
+collision_mask = 0
 script = ExtResource("1_ybq8a")
+
+[node name="MoveComponent" type="Node" parent="." unique_id=887431806]
+script = ExtResource("move_component")
+
+[node name="VisibilityComponent" type="Area3D" parent="." unique_id=610369309 node_paths=PackedStringArray("SightRay")]
+collision_layer = 0
+script = ExtResource("visibility_component")
+SightRay = NodePath("SightRay")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent" unique_id=382836329]
+shape = SubResource("DetectionSphere")
+
+[node name="SightRay" type="RayCast3D" parent="VisibilityComponent" unique_id=1930789098]
+collide_with_areas = true
 
 [node name="labubu" parent="." unique_id=95188221 instance=ExtResource("1_xquod")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33788645, 0.5218643, -0.53309655)
@@ -50,3 +74,7 @@ shape = SubResource("CapsuleShape3D_qheve")
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Node3D" unique_id=520751135]
 transform = Transform3D(0.99980617, 0.019335413, -0.0037105733, -0.019358834, 0.9997922, -0.006382571, 0.0035863759, 0.0064531756, 0.99997276, -0.44347984, 0.9278712, -0.54622304)
 shape = SubResource("CapsuleShape3D_bmg02")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=443245930]
+transform = Transform3D(0.19287008, 0, 0, 0, 0.19287008, 0, 0, 0, 0.19287008, -0.3321354, 0.35327148, -0.65370214)
+shape = SubResource("CapsuleShape3D_recie")
