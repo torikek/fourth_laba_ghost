@@ -257,19 +257,19 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.36
 
 [node name="Monster" parent="Apartment" unique_id=299111177 node_paths=PackedStringArray("PatrolPoints") instance=ExtResource("15_dv0eb")]
 transform = Transform3D(0.045708295, 0, -3.1170573, 0, 3.1173923, 0, 3.1170573, 0, 0.045708295, 8.653815, -0.039847374, 0.95771724)
-PatrolPoints = [NodePath("Marker3D"), NodePath("Marker3D2"), NodePath("Marker3D3"), NodePath("Marker3D4")]
+PatrolPoints = [NodePath("../Marker3D"), NodePath("../Marker3D2"), NodePath("../Marker3D3"), NodePath("../Marker3D4")]
 
-[node name="Marker3D" type="Marker3D" parent="Apartment/Monster" unique_id=85723946]
-transform = Transform3D(1.022735, 0, -1.8626451e-09, 0, 0.99999976, 0, -5.5879354e-09, 0, -0.55042964, -0.22922044, 0, 0.7197499)
+[node name="Marker3D3" type="Marker3D" parent="Apartment" unique_id=378663694]
+transform = Transform3D(0.046747494, 0, 1.7157208, 0, 3.1173906, 0, 3.187923, 0, -0.025159217, 14.20476, -0.039847374, 7.0518117)
 
-[node name="Marker3D2" type="Marker3D" parent="Apartment/Monster" unique_id=1764628014]
-transform = Transform3D(1.0227348, 0, -3.7252903e-09, 0, 0.9999996, 0, -8.381903e-09, 0, -0.55042964, 1.9440577, 0, 0.7516191)
+[node name="Marker3D4" type="Marker3D" parent="Apartment" unique_id=566403630]
+transform = Transform3D(0.046747494, 0, 1.7157208, 0, 3.1173906, 0, 3.187923, 0, -0.025159217, 3.3901834, -0.039847374, 7.0518117)
 
-[node name="Marker3D4" type="Marker3D" parent="Apartment/Monster" unique_id=566403630]
-transform = Transform3D(1.0227348, 0, -5.5879354e-09, 0, 0.99999946, 0, -1.0244548e-08, 0, -0.55042964, 1.9299021, 0, 1.7169541)
+[node name="Marker3D2" type="Marker3D" parent="Apartment" unique_id=1764628014]
+transform = Transform3D(0.046747487, 0, 1.7157208, 0, 3.117391, 0, 3.187923, 0, -0.025159212, 6.399835, -0.039847374, 7.0518117)
 
-[node name="Marker3D3" type="Marker3D" parent="Apartment/Monster" unique_id=378663694]
-transform = Transform3D(1.0227348, 0, -5.5879354e-09, 0, 0.99999946, 0, -1.0244548e-08, 0, -0.55042964, 1.9807673, 0, -1.7517824)
+[node name="Marker3D" type="Marker3D" parent="Apartment" unique_id=85723946]
+transform = Transform3D(0.04674749, 0, 1.7157208, 0, 3.1173916, 0, 3.1879237, 0, -0.025159206, 6.399836, -0.039847374, 0.27612257)
 
 [node name="Диван" parent="Apartment" unique_id=465343143 instance=ExtResource("14_1id6j")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.4524298, -0.055397294, 2.4996977)
