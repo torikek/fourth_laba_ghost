@@ -44,7 +44,8 @@ public partial class VisibilityComponent : Area3D
     private void Consider(Node3D collider, ref float playerDistance, ref float damageableDistance)
     {
         Node3D target = FindTarget(collider);
-        if (target == null || target == GetParent()) return;
+        if (target == null || target == GetParent() || target.IsQueuedForDeletion()
+            || target is Door door && door.IsDestroyed) return;
 
         Vector3 aimPoint = GetAimPoint(collider);
         float distance = SightRay.GlobalPosition.DistanceSquaredTo(aimPoint);

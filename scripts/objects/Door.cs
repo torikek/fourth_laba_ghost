@@ -22,6 +22,7 @@ public partial class Door : Node3D, IDamageable, ILockable
     private float _health;
     private bool _isOpen;
     private bool _destroyed;
+    public bool IsDestroyed => _destroyed;
     private AnimationPlayer _animationPlayer;
 
     // устанавливаем здоровье и подключаем события анимации и зоны прохода

@@ -7,6 +7,12 @@ public partial class Monster : CharacterBody3D, IDamageable
     [Export] public float ChaseStopRadius { get; set; } = 0.1f;
     [Export(PropertyHint.Range, "0,1,0.05")] public float SlowedSpeedMultiplier { get; set; } = 0.5f;
     [Export(PropertyHint.Range, "0,60,0.1,or_greater")] public float SlowDuration { get; set; } = 3f;
+    [Export(PropertyHint.Range, "0.1,10,0.1,or_greater")] public float AttackRange { get; set; } = 1.5f;
+    [Export(PropertyHint.Range, "0.1,60,0.1,or_greater")] public float AttackInterval { get; set; } = 1f;
+    [Export(PropertyHint.Range, "0,100,1,or_greater")] public float AttackDamage { get; set; } = 10f;
+    [Export] public Godot.Collections.Array<Marker3D> PatrolPoints { get; set; } = new();
+    [Export(PropertyHint.Range, "0.1,5,0.1,or_greater")] public float PatrolArrivalRadius { get; set; } = 0.5f;
+    [Export(PropertyHint.Range, "0,60,0.1,or_greater")] public float PatrolWaitTime { get; set; } = 1f;
     private MoveComponent _move;
     private VisibilityComponent _visibility;
     private Area3D _contactArea;
@@ -14,10 +20,14 @@ public partial class Monster : CharacterBody3D, IDamageable
     private Node3D _model;
     private AudioStreamPlayer3D _hurtSound;
     private float _slowTimeRemaining;
+    private float _attackCooldown;
 
     public override void _Ready()
     {
         _move = GetNode<MoveComponent>("MoveComponent");
+        _move.PatrolPoints = PatrolPoints;
+        _move.PatrolArrivalRadius = PatrolArrivalRadius;
+        _move.PatrolWaitTime = PatrolWaitTime;
         _visibility = GetNode<VisibilityComponent>("VisibilityComponent");
         _model = GetNode<Node3D>("labubu");
         _hurtSound = new AudioStreamPlayer3D
@@ -42,26 +52,48 @@ public partial class Monster : CharacterBody3D, IDamageable
 
     public override void _PhysicsProcess(double delta)
     {
+        _attackCooldown = Mathf.Max(0f, _attackCooldown - (float)delta);
         if (_slowTimeRemaining > 0f)
         {
             _slowTimeRemaining = Mathf.Max(0f, _slowTimeRemaining - (float)delta);
             if (_slowTimeRemaining == 0f) _move.SpeedMultiplier = 1f;
         }
-        // Игрок важнее предметов; при потере всех целей монстр останавливается.
+        // Игрок важнее предметов; без видимых целей монстр гуляет по точкам.
         Node3D target = _visibility.VisiblePlayer ?? _visibility.VisibleDamageable;
-        if (GodotObject.IsInstanceValid(_visibility.VisiblePlayer))
+        if (GodotObject.IsInstanceValid(target) && !target.IsQueuedForDeletion())
         {
-            Vector3 direction = _visibility.VisiblePlayer.GlobalPosition - _model.GlobalPosition;
-            direction.Y = 0;
-            if (direction.LengthSquared() > 0.0001f)
+            FacePosition(target.GlobalPosition);
+        }
+        if (!GodotObject.IsInstanceValid(target) || target.IsQueuedForDeletion())
+        {
+            Vector3? patrolPosition = _move.Patrol((float)delta);
+            if (patrolPosition.HasValue) FacePosition(patrolPosition.Value);
+            return;
+        }
+
+        // Игрок имеет приоритет: предмет атакуется только при отсутствии игрока.
+        Vector3 offset = target.GlobalPosition - GlobalPosition;
+        offset.Y = 0f;
+        if (target != _visibility.VisiblePlayer && target is IDamageable damageable
+            && offset.Length() <= Mathf.Max(0f, AttackRange))
+        {
+            _move.Stop();
+            if (_attackCooldown <= 0f)
             {
-                _model.LookAt(_model.GlobalPosition + direction, Vector3.Up);
-                // Передняя сторона импортированной модели направлена вдоль +Z.
-                _model.RotateY(Mathf.Pi);
+                _attackCooldown = Mathf.Max(0.1f, AttackInterval);
+                damageable.ReceiveDamage(AttackDamage);
             }
         }
-        if (GodotObject.IsInstanceValid(target)) _move.SetTarget(target);
-        else _move.Stop();
+        else _move.SetTarget(target);
+    }
+
+    private void FacePosition(Vector3 position)
+    {
+        Vector3 direction = position - _model.GlobalPosition;
+        direction.Y = 0f;
+        if (direction.LengthSquared() <= 0.0001f) return;
+        _model.LookAt(_model.GlobalPosition + direction, Vector3.Up);
+        _model.RotateY(Mathf.Pi);
     }
 
     /// Повторное попадание обновляет длительность замедления.
