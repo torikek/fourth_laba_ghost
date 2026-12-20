@@ -78,3 +78,5 @@ shape = SubResource("CapsuleShape3D_bmg02")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=443245930]
 transform = Transform3D(0.19287008, 0, 0, 0, 0.19287008, 0, 0, 0, 0.19287008, -0.3321354, 0.35327148, -0.65370214)
 shape = SubResource("CapsuleShape3D_recie")
+
+[editable path="labubu"]
