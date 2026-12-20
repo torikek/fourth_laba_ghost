@@ -255,6 +255,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.36
 [node name="Тумба2" parent="Apartment" unique_id=983025106 instance=ExtResource("7_ruw3y")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.3602395, 0, 7.482075)
 
+[node name="Monster" parent="Apartment" unique_id=299111177 instance=ExtResource("15_dv0eb")]
+transform = Transform3D(0.045708295, 0, -3.1170573, 0, 3.1173923, 0, 3.1170573, 0, 0.045708295, 8.653815, -0.039847374, 0.95771724)
+
 [node name="Диван" parent="Apartment" unique_id=465343143 instance=ExtResource("14_1id6j")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.4524298, -0.055397294, 2.4996977)
 
@@ -267,6 +270,3 @@ transform = Transform3D(0.022554588, 0, -0.9997456, 0, 1, 0, 0.9997456, 0, 0.022
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=897232406]
 environment = SubResource("Environment_yfr1v")
-
-[node name="Monster" parent="." unique_id=299111177 instance=ExtResource("15_dv0eb")]
-transform = Transform3D(0.045708295, 0, -3.1170573, 0, 3.1173923, 0, 3.1170573, 0, 0.045708295, 8.653815, -0.039847374, 0.95771724)

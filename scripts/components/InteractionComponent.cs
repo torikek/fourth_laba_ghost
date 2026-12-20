@@ -45,7 +45,9 @@ public partial class InteractionComponent : Node
             {
                 _target = interactable;
                 _targetNode = candidate;
-                string hint = candidate is ILockable locked && locked.IsLocked
+                string hint = candidate is Monster
+                    ? "ЛКМ — ударить"
+                    : candidate is ILockable locked && locked.IsLocked
                     ? (_inventory.HasItem(locked.RequiredKeyId) ? "E — открыть ключом" : "Заперто. Нужен ключ")
                     : $"E — взаимодействовать: {candidate.Name}";
                 TargetChanged?.Invoke(hint);
