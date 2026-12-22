@@ -1,27 +1,48 @@
+// скрипт отвечает за monster
 using Godot;
-/// Выбирает видимую цель и завершает игру при столкновении с игроком.
+/// выбирает видимую цель и завершает игру при столкновении с игроком
 public partial class Monster : CharacterBody3D, IDamageable
 {
+    // хранит данные contactradius
     [Export] public float ContactRadius { get; set; } = 0.6f;
+    // хранит данные contactoffset
     [Export] public Vector3 ContactOffset { get; set; } = new(-0.33f, 0.4f, -0.53f);
+    // хранит данные chasestopradius
     [Export] public float ChaseStopRadius { get; set; } = 0.1f;
+    // хранит данные slowedspeedmultiplier
     [Export(PropertyHint.Range, "0,1,0.05")] public float SlowedSpeedMultiplier { get; set; } = 0.5f;
+    // хранит данные slowduration
     [Export(PropertyHint.Range, "0,60,0.1,or_greater")] public float SlowDuration { get; set; } = 3f;
+    // хранит данные attackrange
     [Export(PropertyHint.Range, "0.1,10,0.1,or_greater")] public float AttackRange { get; set; } = 1.5f;
+    // хранит данные attackinterval
     [Export(PropertyHint.Range, "0.1,60,0.1,or_greater")] public float AttackInterval { get; set; } = 1f;
+    // хранит данные attackdamage
     [Export(PropertyHint.Range, "0,100,1,or_greater")] public float AttackDamage { get; set; } = 10f;
+    // хранит данные patrolpoints
     [Export] public Godot.Collections.Array<Marker3D> PatrolPoints { get; set; } = new();
+    // хранит данные patrolarrivalradius
     [Export(PropertyHint.Range, "0.1,5,0.1,or_greater")] public float PatrolArrivalRadius { get; set; } = 0.5f;
+    // хранит данные patrolwaittime
     [Export(PropertyHint.Range, "0,60,0.1,or_greater")] public float PatrolWaitTime { get; set; } = 1f;
+    // хранит данные move
     private MoveComponent _move;
+    // хранит данные visibility
     private VisibilityComponent _visibility;
+    // хранит данные contactarea
     private Area3D _contactArea;
+    // хранит данные session
     private GameSession _session;
+    // хранит данные model
     private Node3D _model;
+    // хранит данные hurtsound
     private AudioStreamPlayer3D _hurtSound;
+    // хранит данные slowtimeremaining
     private float _slowTimeRemaining;
+    // хранит данные attackcooldown
     private float _attackCooldown;
 
+    // подготавливает узел и подключает компоненты
     public override void _Ready()
     {
         _move = GetNode<MoveComponent>("MoveComponent");
@@ -50,6 +71,7 @@ public partial class Monster : CharacterBody3D, IDamageable
         _contactArea.BodyEntered += OnContactBodyEntered;
     }
 
+    // обновляет состояние на физическом шаге
     public override void _PhysicsProcess(double delta)
     {
         _attackCooldown = Mathf.Max(0f, _attackCooldown - (float)delta);
@@ -58,7 +80,7 @@ public partial class Monster : CharacterBody3D, IDamageable
             _slowTimeRemaining = Mathf.Max(0f, _slowTimeRemaining - (float)delta);
             if (_slowTimeRemaining == 0f) _move.SpeedMultiplier = 1f;
         }
-        // Игрок важнее предметов; без видимых целей монстр гуляет по точкам.
+        // игрок важнее предметов; без видимых целей монстр гуляет по точкам
         Node3D target = _visibility.VisiblePlayer ?? _visibility.VisibleDamageable;
         if (GodotObject.IsInstanceValid(target) && !target.IsQueuedForDeletion())
         {
@@ -71,7 +93,7 @@ public partial class Monster : CharacterBody3D, IDamageable
             return;
         }
 
-        // Игрок имеет приоритет: предмет атакуется только при отсутствии игрока.
+        // игрок имеет приоритет: предмет атакуется только при отсутствии игрока
         Vector3 offset = target.GlobalPosition - GlobalPosition;
         offset.Y = 0f;
         if (target != _visibility.VisiblePlayer && target is IDamageable damageable
@@ -87,6 +109,7 @@ public partial class Monster : CharacterBody3D, IDamageable
         else _move.SetTarget(target);
     }
 
+    // поворачивает модель к указанной точке
     private void FacePosition(Vector3 position)
     {
         Vector3 direction = position - _model.GlobalPosition;
@@ -96,7 +119,7 @@ public partial class Monster : CharacterBody3D, IDamageable
         _model.RotateY(Mathf.Pi);
     }
 
-    /// Повторное попадание обновляет длительность замедления.
+    /// повторное попадание обновляет длительность замедления
     public void ReceiveDamage(float damage)
     {
         if (_hurtSound.Stream != null) _hurtSound.Play();
@@ -105,18 +128,19 @@ public partial class Monster : CharacterBody3D, IDamageable
             ? Mathf.Clamp(SlowedSpeedMultiplier, 0f, 1f) : 1f;
     }
 
-    // Призрак не уничтожается даже при прямом вызове Die.
+    // призрак не уничтожается даже при прямом вызове Die
     public void Die() { }
 
-    // IInteractable входит в контракт IDamageable; действие по E не предусмотрено.
+    // iInteractable входит в контракт IDamageable; действие по E не предусмотрено
     public void Interact() { }
 
-    /// Включает отображение модели поверх стен.
+    /// включает отображение модели поверх стен
     public void SetAlwaysVisible() => SetDepthTestDisabled(_model, true);
 
-    /// Возвращает обычное перекрытие модели стенами.
+    /// возвращает обычное перекрытие модели стенами
     public void SetHidden() => SetDepthTestDisabled(_model, false);
 
+    // настраивает видимость модели сквозь стены
     private static void SetDepthTestDisabled(Node node, bool disabled)
     {
         if (node is MeshInstance3D mesh && mesh.Mesh != null)
@@ -149,12 +173,14 @@ public partial class Monster : CharacterBody3D, IDamageable
             SetDepthTestDisabled(child, disabled);
     }
 
+    // завершает игру при столкновении с игроком
     private void OnContactBodyEntered(Node3D body)
     {
         if (body is Player && _session.IsPlaying)
             _session.Lose();
     }
 
+    // отключает обработчики при удалении узла
     public override void _ExitTree()
     {
         if (GodotObject.IsInstanceValid(_contactArea))

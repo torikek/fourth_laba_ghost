@@ -1,3 +1,4 @@
+// скрипт отвечает за chair
 using Godot;
 
 /// разрушаемый стул
@@ -5,10 +6,12 @@ public partial class Chair : StaticBody3D, IDamageable
 {
     // начальный запас здоровья задаётся в инспекторе
     [Export] public float MaxHealth { get; set; } = 10f;
+    // хранит данные health
     private float _health;
 
     // при появлении стула устанавливаем полный запас здоровья
     public override void _Ready() => _health = MaxHealth;
+    // обрабатывает взаимодействие с предметом
     public void Interact()
     {
         // для стула предусмотрена только атака

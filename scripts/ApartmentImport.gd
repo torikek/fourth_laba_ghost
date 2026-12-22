@@ -1,3 +1,4 @@
+# скрипт отвечает за apartmentimport
 @tool
 extends EditorScenePostImport
 

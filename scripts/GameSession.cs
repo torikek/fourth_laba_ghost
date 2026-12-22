@@ -1,28 +1,35 @@
+// скрипт отвечает за gamesession
 using Godot;
 using System;
 using System.Collections.Generic;
 
-/// Хранит прогресс и завершает игру независимо от конкретного игрока или врага.
+/// хранит прогресс и завершает игру независимо от конкретного игрока или врага
 public partial class GameSession : Node
 {
     public enum GameState { Playing, Victory, Defeat }
 
+    // хранит данные requirednotes
     [Export] public int RequiredNotes { get; set; } = 8;
+    // хранит данные state
     public GameState State { get; private set; } = GameState.Playing;
+    // хранит данные isplaying
     public bool IsPlaying => State == GameState.Playing;
+    // хранит данные collectednotes
     public int CollectedNotes => _noteIds.Count;
     public event Action GameEnded;
     public event Action NotesChanged;
 
+    // хранит данные noteids
     private readonly HashSet<string> _noteIds = new();
 
+    // подготавливает узел и подключает компоненты
     public override void _Ready()
     {
-        // Узел продолжает обрабатывать выход даже после остановки игрового мира.
+        // узел продолжает обрабатывать выход даже после остановки игрового мира
         ProcessMode = ProcessModeEnum.Always;
     }
 
-    /// Учитывает только новые записки; другие предметы инвентаря сюда не попадают.
+    /// учитывает только новые записки; другие предметы инвентаря сюда не попадают
     public void RegisterNote(string itemId)
     {
         if (!IsPlaying || !_noteIds.Add(itemId)) return;
@@ -30,9 +37,12 @@ public partial class GameSession : Node
         if (CollectedNotes >= RequiredNotes) Win();
     }
 
+    // завершает игру победой
     public void Win() => Finish(GameState.Victory);
+    // завершает игру поражением
     public void Lose() => Finish(GameState.Defeat);
 
+    // останавливает игру и показывает результат
     private void Finish(GameState result)
     {
         if (!IsPlaying) return;
@@ -57,10 +67,11 @@ public partial class GameSession : Node
         background.AddChild(message);
         message.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
 
-        // Останавливает также будущих врагов и прочие узлы с обычным ProcessMode.
+        // останавливает также будущих врагов и прочие узлы с обычным ProcessMode
         GetTree().Paused = true;
     }
 
+    // обрабатывает ввод игрока
     public override void _Input(InputEvent @event)
     {
         if (!IsPlaying && @event.IsActionPressed("quit"))

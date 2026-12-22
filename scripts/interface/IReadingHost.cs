@@ -1,3 +1,4 @@
+// скрипт отвечает за ireadinghost
 /// связь читаемых предметов с игроком
 public interface IReadingHost
 {

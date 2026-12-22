@@ -1,0 +1,370 @@
+<mxfile host="Electron" pages="2">
+  <diagram id="current-uml" name="Актуальная иерархия">
+    <mxGraphModel dx="5319" dy="9159" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4000" pageHeight="8000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_GameSession" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;GameSession&lt;/b&gt;&lt;hr&gt;+ GameState : enum&lt;br&gt;+ RequiredNotes : int&lt;br&gt;+ State : GameState&lt;br&gt;+ IsPlaying : bool&lt;br&gt;+ CollectedNotes : int&lt;br&gt;+ GameEnded : Action&lt;br&gt;+ NotesChanged : Action&lt;br&gt;- _noteIds : HashSet&amp;lt;string&amp;gt;&lt;br&gt;+ _Ready() : void&lt;br&gt;+ RegisterNote(string itemId) : void&lt;br&gt;+ Win() : void&lt;br&gt;+ Lose() : void&lt;br&gt;- Finish(GameState result) : void&lt;br&gt;+ _Input(InputEvent @event) : void" vertex="1">
+          <mxGeometry height="288" width="660" x="-1690" y="179" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Monster" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;Monster&lt;/b&gt;&lt;hr&gt;+ ContactRadius : float&lt;br&gt;+ ContactOffset : Vector3&lt;br&gt;+ ChaseStopRadius : float&lt;br&gt;+ SlowedSpeedMultiplier : float&lt;br&gt;+ SlowDuration : float&lt;br&gt;+ AttackRange : float&lt;br&gt;+ AttackInterval : float&lt;br&gt;+ AttackDamage : float&lt;br&gt;+ PatrolPoints : Godot.Collections.Array&amp;lt;Marker3D&amp;gt;&lt;br&gt;+ PatrolArrivalRadius : float&lt;br&gt;+ PatrolWaitTime : float&lt;br&gt;- _move : MoveComponent&lt;br&gt;- _visibility : VisibilityComponent&lt;br&gt;- _contactArea : Area3D&lt;br&gt;- _session : GameSession&lt;br&gt;- _model : Node3D&lt;br&gt;- _hurtSound : AudioStreamPlayer3D&lt;br&gt;- _slowTimeRemaining : float&lt;br&gt;- _attackCooldown : float&lt;br&gt;+ _Ready() : void&lt;br&gt;+ _PhysicsProcess(double delta) : void&lt;br&gt;- FacePosition(Vector3 position) : void&lt;br&gt;+ ReceiveDamage(float damage) : void&lt;br&gt;+ Die() : void&lt;br&gt;+ Interact() : void&lt;br&gt;+ SetAlwaysVisible() : void&lt;br&gt;+ SetHidden() : void&lt;br&gt;- SetDepthTestDisabled(Node node, bool disabled) : void&lt;br&gt;- OnContactBodyEntered(Node3D body) : void&lt;br&gt;+ _ExitTree() : void" vertex="1">
+          <mxGeometry height="560" width="660" x="-1750" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Player" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;Player&lt;/b&gt;&lt;hr&gt;- _session : GameSession&lt;br&gt;- _movement : MovementComponent&lt;br&gt;- _look : LookComponent&lt;br&gt;- _interaction : InteractionComponent&lt;br&gt;- _reading : ReadingController&lt;br&gt;- _inventory : InventoryComponent&lt;br&gt;- _hud : PlayerHud&lt;br&gt;+ CanControl : bool&lt;br&gt;+ _Ready() : void&lt;br&gt;- UpdateControl() : void&lt;br&gt;- UpdateNotes() : void&lt;br&gt;- OnItemCollected() : void&lt;br&gt;- OnGameEnded() : void&lt;br&gt;+ _Input(InputEvent @event) : void&lt;br&gt;+ _ExitTree() : void" vertex="1">
+          <mxGeometry height="305" width="660" x="-1000" y="2000" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ReadingPanel" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;ReadingPanel&lt;/b&gt;&lt;hr&gt;+ CloseRequested : Action&lt;br&gt;+ _Ready() : void&lt;br&gt;+ ShowText(string text, string title) : void" vertex="1">
+          <mxGeometry height="101" width="660" x="-860" y="1109" as="geometry" />
+        </mxCell>
+        <mxCell id="c_InteractionComponent" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;InteractionComponent&lt;/b&gt;&lt;hr&gt;+ AttackDamage : float&lt;br&gt;+ InteractionDistance : float&lt;br&gt;+ TargetChanged : Action&amp;lt;string&amp;gt;&lt;br&gt;+ MessageRequested : Action&amp;lt;string&amp;gt;&lt;br&gt;- _enabled : bool&lt;br&gt;+ Enabled : bool&lt;br&gt;- _ray : RayCast3D&lt;br&gt;- _inventory : IInventoryHost&lt;br&gt;- _targetNode : Node&lt;br&gt;- _target : IInteractable&lt;br&gt;+ _Ready() : void&lt;br&gt;+ ClearTarget() : void&lt;br&gt;+ _Process(double delta) : void&lt;br&gt;- UpdateTarget() : void&lt;br&gt;+ _Input(InputEvent @event) : void" vertex="1">
+          <mxGeometry height="305" width="660" x="-1170" y="1530" as="geometry" />
+        </mxCell>
+        <mxCell id="c_InventoryComponent" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;InventoryComponent&lt;/b&gt;&lt;hr&gt;+ ItemCollected : Action&lt;br&gt;- _items : HashSet&amp;lt;string&amp;gt;&lt;br&gt;- _session : GameSession&lt;br&gt;+ _Ready() : void&lt;br&gt;+ HasItem(string itemId) : bool&lt;br&gt;+ CollectItem(ICollectible item) : void" vertex="1">
+          <mxGeometry height="152" width="660" x="-980" y="2545" as="geometry" />
+        </mxCell>
+        <mxCell id="c_LookComponent" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;LookComponent&lt;/b&gt;&lt;hr&gt;+ MouseSensitivity : float&lt;br&gt;+ MaxPitchDegrees : float&lt;br&gt;+ Enabled : bool&lt;br&gt;- _camera : Camera3D&lt;br&gt;- _body : Node3D&lt;br&gt;+ _Ready() : void&lt;br&gt;+ _Input(InputEvent @event) : void" vertex="1">
+          <mxGeometry height="169" width="660" x="-1350" y="1270" as="geometry" />
+        </mxCell>
+        <mxCell id="c_MoveComponent" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;MoveComponent&lt;/b&gt;&lt;hr&gt;+ Speed : float&lt;br&gt;+ StopRadius : float&lt;br&gt;+ SpeedMultiplier : float&lt;br&gt;+ LimitToPatrolArea : bool&lt;br&gt;+ PatrolAreaMargin : float&lt;br&gt;+ PatrolPoints : Godot.Collections.Array&amp;lt;Marker3D&amp;gt;&lt;br&gt;+ PatrolArrivalRadius : float&lt;br&gt;+ PatrolWaitTime : float&lt;br&gt;- _body : CharacterBody3D&lt;br&gt;- _target : Node3D&lt;br&gt;- _destination : Vector3?&lt;br&gt;- _patrolTarget : Marker3D&lt;br&gt;- _patrolWaitRemaining : float&lt;br&gt;- _random : RandomNumberGenerator&lt;br&gt;+ _Ready() : void&lt;br&gt;+ Patrol(float delta) : Vector3?&lt;br&gt;+ SetTarget(Node3D target) : void&lt;br&gt;+ SetDestination(Vector3 destination) : void&lt;br&gt;+ Stop() : void&lt;br&gt;+ _PhysicsProcess(double delta) : void&lt;br&gt;- LimitPosition(Vector3 previousPosition) : void" vertex="1">
+          <mxGeometry height="407" width="660" x="-1020" y="2790" as="geometry" />
+        </mxCell>
+        <mxCell id="c_MovementComponent" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;MovementComponent&lt;/b&gt;&lt;hr&gt;+ Speed : float&lt;br&gt;+ Enabled : bool&lt;br&gt;- _body : CharacterBody3D&lt;br&gt;- _gravity : float&lt;br&gt;+ _Ready() : void&lt;br&gt;+ _PhysicsProcess(double delta) : void" vertex="1">
+          <mxGeometry height="152" width="660" x="-1020" y="3280" as="geometry" />
+        </mxCell>
+        <mxCell id="c_PlayerHud" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;PlayerHud&lt;/b&gt;&lt;hr&gt;+ MessageDuration : float&lt;br&gt;- _hint : Label&lt;br&gt;- _notes : Label&lt;br&gt;- _message : Label&lt;br&gt;- _messageTimeLeft : double&lt;br&gt;+ _Ready() : void&lt;br&gt;+ SetHint(string text) : void&lt;br&gt;+ SetNotes(int collected, int required) : void&lt;br&gt;+ ShowMessage(string text) : void&lt;br&gt;+ Clear() : void&lt;br&gt;+ _Process(double delta) : void" vertex="1">
+          <mxGeometry height="237" width="660" x="-1110" y="3540" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ReadingController" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;ReadingController&lt;/b&gt;&lt;hr&gt;+ ReadingChanged : Action&lt;br&gt;+ IsReading : bool&lt;br&gt;- _source : IReadable&lt;br&gt;- _panel : ReadingPanel&lt;br&gt;- _session : GameSession&lt;br&gt;+ _Ready() : void&lt;br&gt;+ ShowText(IReadable source, string text) : bool&lt;br&gt;+ _Input(InputEvent @event) : void&lt;br&gt;- CloseReading() : void&lt;br&gt;+ CancelReading() : void" vertex="1">
+          <mxGeometry height="220" width="660" x="2210" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c_VisibilityComponent" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;VisibilityComponent&lt;/b&gt;&lt;hr&gt;+ SightRay : RayCast3D&lt;br&gt;+ SightOffset : Vector3&lt;br&gt;+ VisiblePlayer : Node3D&lt;br&gt;+ VisibleDamageable : Node3D&lt;br&gt;+ _Ready() : void&lt;br&gt;- ExcludeCollisions(Node node) : void&lt;br&gt;+ _PhysicsProcess(double delta) : void&lt;br&gt;- Consider(Node3D collider, ref float playerDistance, ref float damageableDistance) : void&lt;br&gt;- GetAimPoint(Node3D collider) : Vector3&lt;br&gt;- FindTarget(Node node) : Node3D" vertex="1">
+          <mxGeometry height="220" width="660" x="-1650" y="2325" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ICollectible" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;&amp;#171;interface&amp;#187; ICollectible&lt;/b&gt;&lt;hr&gt;+ ItemId : string&lt;br&gt;+ Collect() : void" vertex="1">
+          <mxGeometry height="84" width="660" x="870" y="-100" as="geometry" />
+        </mxCell>
+        <mxCell id="c_IDamageable" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;&amp;#171;interface&amp;#187; IDamageable&lt;/b&gt;&lt;hr&gt;+ ReceiveDamage(float damage) : void&lt;br&gt;+ Die() : void" vertex="1">
+          <mxGeometry height="84" width="660" x="1210" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c_IInteractable" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;&amp;#171;interface&amp;#187; IInteractable&lt;/b&gt;&lt;hr&gt;+ IInteractable : interface&lt;br&gt;+ Interact() : void" vertex="1">
+          <mxGeometry height="84" width="660" x="770" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="c_IInventoryHost" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;&amp;#171;interface&amp;#187; IInventoryHost&lt;/b&gt;&lt;hr&gt;+ IInventoryHost : interface&lt;br&gt;+ HasItem(string itemId) : bool&lt;br&gt;+ CollectItem(ICollectible item) : void" vertex="1">
+          <mxGeometry height="101" width="660" x="1200" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ILockable" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;&amp;#171;interface&amp;#187; ILockable&lt;/b&gt;&lt;hr&gt;+ ILockable : interface&lt;br&gt;+ IsLocked : bool&lt;br&gt;+ RequiredKeyId : string&lt;br&gt;+ TryUnlock(string keyId) : bool" vertex="1">
+          <mxGeometry height="118" width="660" x="1280" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="c_IReadable" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;&amp;#171;interface&amp;#187; IReadable&lt;/b&gt;&lt;hr&gt;+ OpenText() : void&lt;br&gt;+ CloseText() : void" vertex="1">
+          <mxGeometry height="84" width="660" x="1560" y="2530" as="geometry" />
+        </mxCell>
+        <mxCell id="c_IReadingHost" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;&amp;#171;interface&amp;#187; IReadingHost&lt;/b&gt;&lt;hr&gt;+ IReadingHost : interface&lt;br&gt;+ ShowText(IReadable source, string text) : bool" vertex="1">
+          <mxGeometry height="84" width="660" x="420" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Book" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;Book&lt;/b&gt;&lt;hr&gt;+ Text : string&lt;br&gt;+ Interact() : void&lt;br&gt;+ OpenText() : void&lt;br&gt;+ CloseText() : void" vertex="1">
+          <mxGeometry height="118" width="660" x="2210" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Chair" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;Chair&lt;/b&gt;&lt;hr&gt;+ MaxHealth : float&lt;br&gt;- _health : float&lt;br&gt;+ _Ready() : void&lt;br&gt;+ Interact() : void&lt;br&gt;+ ReceiveDamage(float damage) : void&lt;br&gt;+ Die() : void" vertex="1">
+          <mxGeometry height="152" width="660" x="2210" y="478" as="geometry" />
+        </mxCell>
+        <mxCell id="c_DestructionEffect" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;DestructionEffect&lt;/b&gt;&lt;hr&gt;- _age : float&lt;br&gt;- Lifetime : float&lt;br&gt;+ Spawn(Node3D source) : void&lt;br&gt;- CollectMeshes(Node node, List&amp;lt;MeshInstance3D&amp;gt; meshes) : void&lt;br&gt;+ _Process(double delta) : void" vertex="1">
+          <mxGeometry height="135" width="660" x="2210" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Door" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;Door&lt;/b&gt;&lt;hr&gt;+ MaxHealth : float&lt;br&gt;+ AutoCloseAfterPassage : bool&lt;br&gt;+ AutoCloseDelay : float&lt;br&gt;+ LockAfterAutoClose : bool&lt;br&gt;+ StartsLocked : bool&lt;br&gt;+ RequiredKeyId : string&lt;br&gt;+ IsLocked : bool&lt;br&gt;- _unlockedWithKey : bool&lt;br&gt;- _lockOnAnimationFinished : bool&lt;br&gt;- _passageArea : Area3D&lt;br&gt;- _closePending : bool&lt;br&gt;- _closeCountdown : double&lt;br&gt;- _health : float&lt;br&gt;- _isOpen : bool&lt;br&gt;- _destroyed : bool&lt;br&gt;+ IsDestroyed : bool&lt;br&gt;- _animationPlayer : AnimationPlayer&lt;br&gt;+ _Ready() : void&lt;br&gt;+ TryUnlock(string keyId) : bool&lt;br&gt;+ Interact() : void&lt;br&gt;- OnPassageEntered(Node3D body) : void&lt;br&gt;- OnPassageExited(Node3D body) : void&lt;br&gt;+ _PhysicsProcess(double delta) : void&lt;br&gt;- OnAnimationFinished(StringName animation) : void&lt;br&gt;+ ReceiveDamage(float damage) : void&lt;br&gt;+ Die() : void" vertex="1">
+          <mxGeometry height="492" width="660" x="2210" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Key" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;Key&lt;/b&gt;&lt;hr&gt;+ ItemId : string&lt;br&gt;- _collected : bool&lt;br&gt;+ Interact() : void&lt;br&gt;+ Collect() : void" vertex="1">
+          <mxGeometry height="118" width="660" x="2210" y="1392" as="geometry" />
+        </mxCell>
+        <mxCell id="c_LockedDiary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;LockedDiary&lt;/b&gt;&lt;hr&gt;+ StartsLocked : bool&lt;br&gt;+ RequiredKeyId : string&lt;br&gt;+ Text : string&lt;br&gt;+ IsLocked : bool&lt;br&gt;+ _Ready() : void&lt;br&gt;+ TryUnlock(string keyId) : bool&lt;br&gt;+ Interact() : void&lt;br&gt;+ OpenText() : void&lt;br&gt;+ CloseText() : void" vertex="1">
+          <mxGeometry height="203" width="660" x="2210" y="1555" as="geometry" />
+        </mxCell>
+        <mxCell id="c_Note" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;Note&lt;/b&gt;&lt;hr&gt;+ ItemId : string&lt;br&gt;+ Text : string&lt;br&gt;- _host : IReadingHost&lt;br&gt;- _reading : bool&lt;br&gt;- _collected : bool&lt;br&gt;+ Interact() : void&lt;br&gt;+ OpenText() : void&lt;br&gt;+ CloseText() : void&lt;br&gt;+ Collect() : void" vertex="1">
+          <mxGeometry height="203" width="660" x="2210" y="1803" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ObjectSound" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;ObjectSound&lt;/b&gt;&lt;hr&gt;+ ObjectSound : class&lt;br&gt;+ Hit(Node3D source) : void&lt;br&gt;+ Break(Node3D source) : void&lt;br&gt;- Play(Node3D source, string path) : void" vertex="1">
+          <mxGeometry height="118" width="660" x="2210" y="2051" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ApartmentImport" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Consolas;fontSize=12;" value="&lt;b&gt;ApartmentImport&lt;/b&gt;&lt;hr&gt;+ _post_import(scene: Node) : Object" vertex="1">
+          <mxGeometry height="67" width="660" x="2210" y="2214" as="geometry" />
+        </mxCell>
+        <mxCell id="e_Monster_CharacterBody3D" edge="1" parent="1" source="c_Monster" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="229" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_Monster_IDamageable" edge="1" parent="1" source="c_Monster" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_IDamageable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_Player_CharacterBody3D" edge="1" parent="1" source="c_Player" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="229" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ReadingPanel_CanvasLayer" edge="1" parent="1" source="c_ReadingPanel" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="341" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_InteractionComponent_Node" edge="1" parent="1" source="c_InteractionComponent" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="117" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_InventoryComponent_Node" edge="1" parent="1" source="c_InventoryComponent" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="117" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_InventoryComponent_IInventoryHost" edge="1" parent="1" source="c_InventoryComponent" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_IInventoryHost">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_LookComponent_Node" edge="1" parent="1" source="c_LookComponent" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="117" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_MoveComponent_Node" edge="1" parent="1" source="c_MoveComponent" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="117" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_MovementComponent_Node" edge="1" parent="1" source="c_MovementComponent" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="117" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_PlayerHud_CanvasLayer" edge="1" parent="1" source="c_PlayerHud" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="341" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ReadingController_Node" edge="1" parent="1" source="c_ReadingController" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="83.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ReadingController_IReadingHost" edge="1" parent="1" source="c_ReadingController" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_IReadingHost">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_VisibilityComponent_Area3D" edge="1" parent="1" source="c_VisibilityComponent" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="453" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ICollectible_IInteractable" edge="1" parent="1" source="c_ICollectible" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" target="c_IInteractable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_IDamageable_IInteractable" edge="1" parent="1" source="c_IDamageable" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" target="c_IInteractable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_IReadable_IInteractable" edge="1" parent="1" source="c_IReadable" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;" target="c_IInteractable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_Book_StaticBody3D" edge="1" parent="1" source="c_Book" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="498" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_Book_IReadable" edge="1" parent="1" source="c_Book" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_IReadable">
+          <mxGeometry relative="1" x="-0.1403" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="374" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_Chair_StaticBody3D" edge="1" parent="1" source="c_Chair" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="531.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_Chair_IDamageable" edge="1" parent="1" source="c_Chair" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_IDamageable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_DestructionEffect_Node3D" edge="1" parent="1" source="c_DestructionEffect" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1460" y="742.5" />
+              <mxPoint x="1460" y="710" />
+              <mxPoint x="380" y="710" />
+            </Array>
+            <mxPoint x="380" y="677" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_Door_Node3D" edge="1" parent="1" source="c_Door" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="677" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_Door_IDamageable" edge="1" parent="1" source="c_Door" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_IDamageable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_Door_ILockable" edge="1" parent="1" source="c_Door" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_ILockable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_Key_Area3D" edge="1" parent="1" source="c_Key" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="453" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_Key_ICollectible" edge="1" parent="1" source="c_Key" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_ICollectible">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_LockedDiary_Node3D" edge="1" parent="1" source="c_LockedDiary" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="677" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_LockedDiary_IReadable" edge="1" parent="1" source="c_LockedDiary" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_IReadable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_LockedDiary_ILockable" edge="1" parent="1" source="c_LockedDiary" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_ILockable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_Note_Area3D" edge="1" parent="1" source="c_Note" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="453" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_Note_IReadable" edge="1" parent="1" source="c_Note" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_IReadable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_Note_ICollectible" edge="1" parent="1" source="c_Note" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="c_ICollectible">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ApartmentImport_EditorScenePostImport" edge="1" parent="1" source="c_ApartmentImport" style="endArrow=block;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="340" y="797" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="project-uml" name="Классы, интерфейсы и сцены">
+    <mxGraphModel dx="1069" dy="3608" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="2900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="IInteractable" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;" value="&amp;#171;interface&amp;#187;&lt;br&gt;&lt;b&gt;IInteractable&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+void Interact()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="150" x="550" y="-2850" as="geometry" />
+        </mxCell>
+        <mxCell id="IReadable" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;" value="&amp;#171;interface&amp;#187;&lt;br&gt;&lt;b&gt;IReadable&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+void OpenText()&lt;br&gt;+void CloseText()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="170" x="830" y="-2020" as="geometry" />
+        </mxCell>
+        <mxCell id="ICollectible" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;" value="&amp;#171;interface&amp;#187;&lt;br&gt;&lt;b&gt;ICollectible&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+ItemId : string&lt;hr&gt;+void Collect()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="146" width="150" x="1030" y="-2690" as="geometry" />
+        </mxCell>
+        <mxCell id="IDamageable" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;" value="&amp;#171;interface&amp;#187;&lt;br&gt;&lt;b&gt;IDamageable&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+void ReceiveDamage(float damage)&lt;br&gt;+void Die()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="240" x="980" y="-2490" as="geometry" />
+        </mxCell>
+        <mxCell id="IReadingHost" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;" value="&amp;#171;interface&amp;#187;&lt;br&gt;&lt;b&gt;IReadingHost&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+bool ShowText(IReadable source, string text)&lt;br&gt;+void CollectItem(ICollectible item)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="370" x="2360" y="-2170" as="geometry" />
+        </mxCell>
+        <mxCell id="Player" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&amp;#171;class &amp;#183; C#&amp;#187;&lt;br&gt;&lt;b&gt;Player&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;Godot: CharacterBody3D&lt;/font&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;-gravity : float&lt;br&gt;-Speed : float&lt;br&gt;-MouseSensitivity : float&lt;br&gt;-Inventory : Array&amp;lt;string&amp;gt;&lt;br&gt;-AttackDamage : float&lt;br&gt;-_camera : Camera3D&lt;br&gt;-_rayCast : RayCast3D&lt;br&gt;-_interactionLabel : Label&lt;br&gt;-_targetNode : Node&lt;br&gt;-_target : IInteractable&lt;br&gt;-_readingPanel : ReadingPanel&lt;br&gt;-_notesLabel : Label&lt;br&gt;-_readingSource : IReadable&lt;br&gt;-_isReading : bool&lt;hr&gt;+void _Ready()&lt;br&gt;+void _PhysicsProcess(double delta)&lt;br&gt;+void _Process(double delta)&lt;br&gt;-void UpdateInteractionTarget()&lt;br&gt;+void _Input(InputEvent event)&lt;br&gt;+bool ShowText(IReadable source, string text)&lt;br&gt;-void CloseReading()&lt;br&gt;+void CollectItem(ICollectible item)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="506" width="310" x="270" y="-2560" as="geometry" />
+        </mxCell>
+        <mxCell id="ReadingPanel" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&amp;#171;class &amp;#183; C#&amp;#187;&lt;br&gt;&lt;b&gt;ReadingPanel&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;Godot: CanvasLayer&lt;/font&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+CloseRequested : Action&lt;hr&gt;+void _Ready()&lt;br&gt;+void ShowText(string text)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="164" width="210" x="1460" y="-1830" as="geometry" />
+        </mxCell>
+        <mxCell id="Book" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&amp;#171;class &amp;#183; C#&amp;#187;&lt;br&gt;&lt;b&gt;Book&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;Godot: StaticBody3D&lt;/font&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+Text : string&lt;hr&gt;+void Interact()&lt;br&gt;+void OpenText()&lt;br&gt;+void CloseText()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="182" width="170" x="1620" y="-2050" as="geometry" />
+        </mxCell>
+        <mxCell id="Note" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&amp;#171;class &amp;#183; C#&amp;#187;&lt;br&gt;&lt;b&gt;Note&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;Godot: Area3D&lt;/font&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+ItemId : string&lt;br&gt;+Text : string&lt;br&gt;-_host : IReadingHost&lt;br&gt;-_reading : bool&lt;br&gt;-_collected : bool&lt;hr&gt;+void Interact()&lt;br&gt;+void OpenText()&lt;br&gt;+void CloseText()&lt;br&gt;+void Collect()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="190" x="1490" y="-2640" as="geometry" />
+        </mxCell>
+        <mxCell id="Chair" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&amp;#171;class &amp;#183; C#&amp;#187;&lt;br&gt;&lt;b&gt;Chair&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;Godot: StaticBody3D&lt;/font&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+MaxHealth : float&lt;br&gt;-_health : float&lt;hr&gt;+void _Ready()&lt;br&gt;+void Interact()&lt;br&gt;+void ReceiveDamage(float damage)&lt;br&gt;+void Die()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="218" width="220" x="1800" y="-2420" as="geometry" />
+        </mxCell>
+        <mxCell id="Door" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&amp;#171;class &amp;#183; C#&amp;#187;&lt;br&gt;&lt;b&gt;Door&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;Godot: Node3D&lt;/font&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+MaxHealth : float&lt;br&gt;+AutoCloseAfterPassage : bool&lt;br&gt;+AutoCloseDelay : float&lt;br&gt;+LockAfterAutoClose : bool&lt;br&gt;+IsLocked : bool&lt;br&gt;-_lockOnAnimationFinished : bool&lt;br&gt;-_passageArea : Area3D&lt;br&gt;-_entrySides : Dictionary&amp;lt;Player,float&amp;gt;&lt;br&gt;-_closePending : bool&lt;br&gt;-_closeCountdown : double&lt;br&gt;-_health : float&lt;br&gt;-_isOpen : bool&lt;br&gt;-_destroyed : bool&lt;br&gt;-_animationPlayer : AnimationPlayer&lt;hr&gt;+void _Ready()&lt;br&gt;+void Interact()&lt;br&gt;-void OnPassageEntered(Node3D body)&lt;br&gt;-void OnPassageExited(Node3D body)&lt;br&gt;+void _PhysicsProcess(double delta)&lt;br&gt;-void OnAnimationFinished(StringName animation)&lt;br&gt;+void ReceiveDamage(float damage)&lt;br&gt;+void Die()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="452" width="360" x="550" y="-1730" as="geometry" />
+        </mxCell>
+        <mxCell id="ObjectSound" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&amp;#171;static class&amp;#187;&lt;br&gt;&lt;b&gt;ObjectSound&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;{static} +void Hit(Node3D source)&lt;br&gt;{static} +void Break(Node3D source)&lt;br&gt;{static} -void Play(Node3D source, string path)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="149" width="340" x="2120" y="-1895" as="geometry" />
+        </mxCell>
+        <mxCell id="DestructionEffect" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&amp;#171;class &amp;#183; C#&amp;#187;&lt;br&gt;&lt;b&gt;DestructionEffect&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;Godot: Node3D&lt;/font&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;-_shards : List&amp;lt;ShardTuple&amp;gt;&lt;br&gt;-_age : float&lt;br&gt;-Lifetime : float&lt;hr&gt;{static} +void Spawn(Node3D source)&lt;br&gt;{static} -void CollectMeshes(Node node, List&amp;lt;MeshInstance3D&amp;gt; meshes)&lt;br&gt;+void _Process(double delta)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="218" width="490" x="1720" y="-1570" as="geometry" />
+        </mxCell>
+        <mxCell id="ApartmentImport" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacing=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=15;" value="&amp;#171;tool script &amp;#183; GDScript&amp;#187;&lt;br&gt;&lt;b&gt;ApartmentImport&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;Godot: EditorScenePostImport&lt;/font&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;+Object _post_import(Node scene)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="240" x="1130" y="-1830" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="IReadable" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;strokeColor=#49637d;" target="IInteractable" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="ICollectible" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;strokeColor=#49637d;" target="IInteractable" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="IDamageable" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;strokeColor=#49637d;" target="IInteractable" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="Player" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;strokeColor=#49637d;" target="IReadingHost" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="Book" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;strokeColor=#49637d;" target="IReadable" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Note" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;strokeColor=#49637d;" target="IReadable" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="Note" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;strokeColor=#49637d;" target="ICollectible" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="Door" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;strokeColor=#49637d;" target="IDamageable" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="Chair" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;dashed=1;strokeColor=#49637d;" target="IDamageable" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1510" y="-2311" />
+              <mxPoint x="1510" y="-2360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="Player" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="IInteractable" value="_target [0..1]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="Player" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="IReadable" value="_readingSource [0..1]">
+          <mxGeometry relative="1" x="0.6463" y="-5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="Player" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="ICollectible" value="CollectItem">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="-2307" />
+              <mxPoint x="870" y="-2617" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="Player" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="IDamageable" value="ReceiveDamage">
+          <mxGeometry relative="1" x="0.0755" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="Player" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="Door" value="подсказка IsLocked">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="Door" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="Player" value="_entrySides [0..*]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="Book" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="IReadingHost" value="группа reading_host">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="Note" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="IReadingHost" value="_host [0..1]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="Door" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="ObjectSound" value="Hit / Break">
+          <mxGeometry relative="1" x="-0.2232" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="Door" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="DestructionEffect" value="Spawn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="Chair" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="ObjectSound" value="Hit / Break">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="Chair" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;strokeColor=#777777;" target="DestructionEffect" value="Spawn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

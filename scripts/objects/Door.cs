@@ -1,3 +1,4 @@
+// скрипт отвечает за door
 using Godot;
 
 /// дверь открывается одной анимацией и разрушается от урона
@@ -5,24 +6,39 @@ public partial class Door : Node3D, IDamageable, ILockable
 {
     // настраиваем прочность, автоматическое закрытие и последующее запирание
     [Export] public float MaxHealth { get; set; } = 50f;
+    // хранит данные autocloseafterpassage
     [Export] public bool AutoCloseAfterPassage { get; set; }
+    // хранит данные autoclosedelay
     [Export] public float AutoCloseDelay { get; set; } = 0.4f;
+    // хранит данные lockafterautoclose
     [Export] public bool LockAfterAutoClose { get; set; }
+    // хранит данные startslocked
     [Export] public bool StartsLocked { get; set; }
+    // хранит данные requiredkeyid
     [Export] public string RequiredKeyId { get; set; } = "master_key";
+    // хранит данные islocked
     public bool IsLocked { get; private set; }
+    // хранит данные unlockedwithkey
     private bool _unlockedWithKey;
+    // хранит данные lockonanimationfinished
     private bool _lockOnAnimationFinished;
+    // хранит данные passagearea
     private Area3D _passageArea;
     // запоминаем сторону входа каждого игрока, чтобы отличать проход от возврата
     private readonly System.Collections.Generic.Dictionary<Player, float> _entrySides = new();
     // отслеживаем отложенное закрытие и текущее состояние двери
     private bool _closePending;
+    // хранит данные closecountdown
     private double _closeCountdown;
+    // хранит данные health
     private float _health;
+    // хранит данные isopen
     private bool _isOpen;
+    // хранит данные destroyed
     private bool _destroyed;
+    // хранит данные isdestroyed
     public bool IsDestroyed => _destroyed;
+    // хранит данные animationplayer
     private AnimationPlayer _animationPlayer;
 
     // устанавливаем здоровье и подключаем события анимации и зоны прохода
@@ -37,7 +53,7 @@ public partial class Door : Node3D, IDamageable, ILockable
         _passageArea.BodyExited += OnPassageExited;
     }
 
-    // Успешная разблокировка постоянна: автоматическое закрытие больше не запирает дверь.
+    // успешная разблокировка постоянна: автоматическое закрытие больше не запирает дверь
     public bool TryUnlock(string keyId)
     {
         if (_destroyed) return false;

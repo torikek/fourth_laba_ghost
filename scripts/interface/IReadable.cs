@@ -1,3 +1,4 @@
+// скрипт отвечает за ireadable
 /// предмет, поддерживающий открытие и закрытие текста
 public interface IReadable : IInteractable
 {

@@ -1,3 +1,4 @@
+// скрипт отвечает за destructioneffect
 using Godot;
 using System.Collections.Generic;
 
@@ -6,6 +7,7 @@ public partial class DestructionEffect : Node3D
 {
     // для каждого осколка храним геометрию, скорость перемещения и вращения
     private readonly List<(MeshInstance3D Mesh, Vector3 Velocity, Vector3 Spin)> _shards = new();
+    // хранит данные age
     private float _age;
     // ограничиваем время жизни эффекта в секундах
     private const float Lifetime = 0.85f;

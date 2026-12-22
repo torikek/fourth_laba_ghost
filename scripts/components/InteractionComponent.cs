@@ -1,36 +1,48 @@
-﻿using Godot;
+// скрипт отвечает за interactioncomponent
+using Godot;
 using System;
 
-/// Выбирает цель лучом и взаимодействует с ней через интерфейсы.
+/// выбирает цель лучом и взаимодействует с ней через интерфейсы
 public partial class InteractionComponent : Node
 {
+    // хранит данные attackdamage
     [Export] public float AttackDamage { get; set; } = 10f;
+    // хранит данные interactiondistance
     [Export] public float InteractionDistance { get; set; } = 2f;
     public event Action<string> TargetChanged;
     public event Action<string> MessageRequested;
+    // хранит данные enabled
     private bool _enabled;
     public bool Enabled
     {
         get => _enabled;
         set { _enabled = value; if (!value) ClearTarget(); }
     }
+    // хранит данные ray
     private RayCast3D _ray;
+    // хранит данные inventory
     private IInventoryHost _inventory;
+    // хранит данные targetnode
     private Node _targetNode;
+    // хранит данные target
     private IInteractable _target;
+    // подготавливает узел и подключает компоненты
     public override void _Ready()
     {
         _ray = GetNode<RayCast3D>("../Camera3D/RayCast3D");
         _ray.AddException(GetParent<CharacterBody3D>());
         _inventory = GetNode<InventoryComponent>("../InventoryComponent");
     }
+    // сбрасывает текущую цель
     public void ClearTarget()
     {
         _target = null;
         _targetNode = null;
         TargetChanged?.Invoke("");
     }
+    // обновляет состояние каждый кадр
     public override void _Process(double delta) => UpdateTarget();
+    // находит доступную цель с помощью луча
     private void UpdateTarget()
     {
         ClearTarget();
@@ -56,6 +68,7 @@ public partial class InteractionComponent : Node
             candidate = candidate.GetParent();
         }
     }
+    // обрабатывает ввод игрока
     public override void _Input(InputEvent @event)
     {
         if (!Enabled) return;
@@ -75,7 +88,7 @@ public partial class InteractionComponent : Node
                 }
                 MessageRequested?.Invoke("Замок открыт.");
             }
-            // Чтение синхронно блокирует компонент и очищает его текущую цель.
+            // чтение синхронно блокирует компонент и очищает его текущую цель
             IInteractable target = _target;
             target.Interact();
         }

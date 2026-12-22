@@ -1,31 +1,47 @@
+// скрипт отвечает за movecomponent
 using Godot;
 
-/// Двигает CharacterBody3D к заданной точке в горизонтальной плоскости.
+/// двигает CharacterBody3D к заданной точке в горизонтальной плоскости
 [GlobalClass]
 public partial class MoveComponent : Node
 {
+    // хранит данные speed
     [Export] public float Speed { get; set; } = 3f;
+    // хранит данные stopradius
     [Export] public float StopRadius { get; set; } = 1f;
+    // хранит данные speedmultiplier
     public float SpeedMultiplier { get; set; } = 1f;
+    // хранит данные limittopatrolarea
     [Export] public bool LimitToPatrolArea { get; set; } = true;
+    // хранит данные patrolareamargin
     [Export(PropertyHint.Range, "0,20,0.1,or_greater")] public float PatrolAreaMargin { get; set; } = 1f;
+    // хранит данные patrolpoints
     public Godot.Collections.Array<Marker3D> PatrolPoints { get; set; } = new();
+    // хранит данные patrolarrivalradius
     public float PatrolArrivalRadius { get; set; } = 0.5f;
+    // хранит данные patrolwaittime
     public float PatrolWaitTime { get; set; } = 1f;
+    // хранит данные body
     private CharacterBody3D _body;
+    // хранит данные target
     private Node3D _target;
+    // хранит данные destination
     private Vector3? _destination;
+    // хранит данные patroltarget
     private Marker3D _patrolTarget;
+    // хранит данные patrolwaitremaining
     private float _patrolWaitRemaining;
+    // хранит данные random
     private readonly RandomNumberGenerator _random = new();
 
+    // подготавливает узел и подключает компоненты
     public override void _Ready()
     {
         _body = GetParent<CharacterBody3D>();
         _random.Randomize();
     }
 
-    /// Выбирает точки прогулки и возвращает точку для поворота модели.
+    /// выбирает точки прогулки и возвращает точку для поворота модели
     public Vector3? Patrol(float delta)
     {
         if (_patrolWaitRemaining > 0f)
@@ -55,24 +71,28 @@ public partial class MoveComponent : Node
         return _patrolTarget.GlobalPosition;
     }
 
+    // задаёт объект для преследования
     public void SetTarget(Node3D target)
     {
         _target = target;
         _destination = null;
     }
 
+    // задаёт точку назначения
     public void SetDestination(Vector3 destination)
     {
         _target = null;
         _destination = destination;
     }
 
+    // останавливает движение к цели
     public void Stop()
     {
         _target = null;
         _destination = null;
     }
 
+    // обновляет состояние на физическом шаге
     public override void _PhysicsProcess(double delta)
     {
         Vector3? destination = GodotObject.IsInstanceValid(_target)
@@ -91,7 +111,7 @@ public partial class MoveComponent : Node
         LimitPosition(previousPosition);
     }
 
-    // Ограничиваем движение прямоугольником вокруг маркеров, не включая коллизии стен.
+    // ограничиваем движение прямоугольником вокруг маркеров, не включая коллизии стен
     private void LimitPosition(Vector3 previousPosition)
     {
         if (!LimitToPatrolArea) return;
@@ -110,7 +130,7 @@ public partial class MoveComponent : Node
         float margin = Mathf.Max(0f, PatrolAreaMargin);
         minX -= margin; maxX += margin; minZ -= margin; maxZ += margin;
         Vector3 position = _body.GlobalPosition;
-        // Если монстр уже снаружи, разрешаем ему вернуться, не телепортируя его.
+        // если монстр уже снаружи, разрешаем ему вернуться, не телепортируя его
         position.X = Mathf.Clamp(position.X, Mathf.Min(minX, previousPosition.X), Mathf.Max(maxX, previousPosition.X));
         position.Z = Mathf.Clamp(position.Z, Mathf.Min(minZ, previousPosition.Z), Mathf.Max(maxZ, previousPosition.Z));
         _body.GlobalPosition = position;

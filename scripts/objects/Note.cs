@@ -1,3 +1,4 @@
+// скрипт отвечает за note
 using Godot;
 
 ///записка собирается только после закрытия текста
@@ -7,11 +8,14 @@ public partial class Note : Area3D, IReadable, ICollectible
     [Export] public string ItemId { get; set; } = "note";
     // содержимое записки редактируется как многострочный текст
     [Export(PropertyHint.MultilineText)]
+    // хранит данные text
     public string Text { get; set; } = "Текст записки";
 
     // сохраняем игрока и защищаемся от повторного чтения или подбора
     private IReadingHost _host;
+    // хранит данные reading
     private bool _reading;
+    // хранит данные collected
     private bool _collected;
 
     // взаимодействие сначала открывает текст записки

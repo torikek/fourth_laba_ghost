@@ -1,3 +1,4 @@
+// скрипт отвечает за readingpanel
 using Godot;
 using System;
 

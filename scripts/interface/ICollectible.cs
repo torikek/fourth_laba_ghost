@@ -1,3 +1,4 @@
+// скрипт отвечает за icollectible
 /// предмет, поддерживающий подбор
 public interface ICollectible : IInteractable
 {

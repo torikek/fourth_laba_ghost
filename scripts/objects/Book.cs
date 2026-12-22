@@ -1,3 +1,4 @@
+// скрипт отвечает за book
 using Godot;
 
 /// книга показывает собственный текст и остаётся в мире
@@ -5,6 +6,7 @@ public partial class Book : StaticBody3D, IReadable
 {
     // многострочный текст книги задаётся в инспекторе
     [Export(PropertyHint.MultilineText)]
+    // хранит данные text
     public string Text { get; set; } = "Текст книги";
 
     // взаимодействие с книгой открывает её текст
@@ -17,6 +19,7 @@ public partial class Book : StaticBody3D, IReadable
             host.ShowText(this, Text);
     }
 
+    // завершает чтение предмета
     public void CloseText()
     {
         // книгу можно читать повторно

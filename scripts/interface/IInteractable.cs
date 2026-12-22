@@ -1,3 +1,4 @@
+// скрипт отвечает за iinteractable
 /// общий контракт взаимодействия с предметом
 public interface IInteractable
 {

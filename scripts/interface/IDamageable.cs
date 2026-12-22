@@ -1,3 +1,4 @@
+// скрипт отвечает за idamageable
 /// редмет, который получает урон и может быть уничтожен
 public interface IDamageable : IInteractable
 {

@@ -1,14 +1,20 @@
+// скрипт отвечает за visibilitycomponent
 using Godot;
 
-/// Находит видимые цели в зоне, проверяя препятствия лучом каждый физический тик.
+/// находит видимые цели в зоне, проверяя препятствия лучом каждый физический тик
 [GlobalClass]
 public partial class VisibilityComponent : Area3D
 {
+    // хранит данные sightray
     [Export] public RayCast3D SightRay { get; set; }
+    // хранит данные sightoffset
     [Export] public Vector3 SightOffset { get; set; } = new(-0.33f, 0.4f, -0.53f);
+    // хранит данные visibleplayer
     public Node3D VisiblePlayer { get; private set; }
+    // хранит данные visibledamageable
     public Node3D VisibleDamageable { get; private set; }
 
+    // подготавливает узел и подключает компоненты
     public override void _Ready()
     {
         if (SightRay == null)
@@ -19,16 +25,18 @@ public partial class VisibilityComponent : Area3D
         }
         SightRay.Enabled = true;
         SightRay.Position = SightOffset;
-        // Коллизии владельца не должны заслонять ему обзор.
+        // коллизии владельца не должны заслонять ему обзор
         ExcludeCollisions(GetParent());
     }
 
+    // исключает коллизии владельца из проверки видимости
     private void ExcludeCollisions(Node node)
     {
         if (node is CollisionObject3D collision) SightRay.AddException(collision);
         foreach (Node child in node.GetChildren()) ExcludeCollisions(child);
     }
 
+    // обновляет состояние на физическом шаге
     public override void _PhysicsProcess(double delta)
     {
         VisiblePlayer = null;
@@ -41,6 +49,7 @@ public partial class VisibilityComponent : Area3D
             Consider(area, ref playerDistance, ref damageableDistance);
     }
 
+    // проверяет видимость цели и выбирает ближайшую
     private void Consider(Node3D collider, ref float playerDistance, ref float damageableDistance)
     {
         Node3D target = FindTarget(collider);
@@ -60,15 +69,17 @@ public partial class VisibilityComponent : Area3D
         else { VisibleDamageable = target; damageableDistance = distance; }
     }
 
+    // находит точку проверки видимости объекта
     private static Vector3 GetAimPoint(Node3D collider)
     {
-        // Начало координат тела может находиться у ног, за пределами коллизии.
+        // начало координат тела может находиться у ног, за пределами коллизии
         foreach (Node child in collider.GetChildren())
             if (child is CollisionShape3D shape && !shape.Disabled && shape.Shape != null)
                 return shape.GlobalPosition;
         return collider.GlobalPosition;
     }
 
+    // находит подходящую цель среди родителей узла
     private static Node3D FindTarget(Node node)
     {
         for (Node current = node; current != null; current = current.GetParent())
