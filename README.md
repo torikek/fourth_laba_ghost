@@ -71,35 +71,8 @@
 | `IInventoryHost` | Проверка и добавление предметов; реализован в `InventoryComponent`. |
 | `IReadingHost` | Показ текста; реализован в `ReadingController`. |
 
-```mermaid
-classDiagram
-    IInteractable <|-- IDamageable
-    IInteractable <|-- IReadable
-    IInteractable <|-- ICollectible
-    IDamageable <|.. Door
-    IDamageable <|.. Chair
-    IDamageable <|.. Monster
-    ILockable <|.. Door
-    ILockable <|.. LockedDiary
-    IReadable <|.. LockedDiary
-    IReadable <|.. Book
-    IReadable <|.. Note
-    ICollectible <|.. Note
-    ICollectible <|.. Key
-    IInventoryHost <|.. InventoryComponent
-    IReadingHost <|.. ReadingController
-    Player *-- MovementComponent
-    Player *-- LookComponent
-    Player *-- InteractionComponent
-    Player *-- InventoryComponent
-    Player *-- ReadingController
-    Player *-- PlayerHud
-    Monster *-- MoveComponent
-    Monster *-- VisibilityComponent
-    Monster --> GameSession
-    InteractionComponent --> IInteractable
-    Note --> GameSession
-```
+## Итоговая UML-диаграмма
+лежит в репозитоории в файле `uml-scary.drawio`. 
 
 
 
